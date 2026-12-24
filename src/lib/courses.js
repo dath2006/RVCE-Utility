@@ -87,3 +87,50 @@ export const courseLabel = (name) =>
   name
     .replace(/\s*-\s*/g, " ")
     .replace(/^(\d+)(?= (Year|Sem)\b)/i, (n) => ordinal(Number(n)));
+
+/** "DBMS (CS235AI)" -> { subjectName: "DBMS", subjectCode: "CS235AI" } */
+const parseSubject = ({ id, name }) => {
+  const code = name.match(/\b(?=\w*\d)(?=\w*[A-Z])[A-Z0-9]{5,}\b/)?.[0];
+  if (!code)
+    return {
+      id,
+      name,
+      subjectName: name.replace(/\(.*?\)/g, "").trim() || name,
+      subjectCode: "NA",
+    };
+  const rest = name
+    .replace(new RegExp(`\\(?${code}\\)?`), "")
+    .replace(/^[\s-]+|[\s-]+$/g, "")
+    .replace(/^\((.*)\)$/, "$1");
+  return { id, name, subjectName: rest || code, subjectCode: code };
+};
+
+/**
+ * Subjects to offer on the upload form, as [{ label, subjects }]. A branch
+ * without its own folders sees the semester's other branches, which is also
+ * where the admin panel looks for a matching folder.
+ */
+export const uploadSubjects = (tree, semester, branch) => {
+  const cycle = { 1: /^c\b.*cycle/i, 2: /^p\b.*cycle/i }[semester];
+  const all = tree
+    .flatMap(foldersIn)
+    .filter((s) =>
+      cycle ? cycle.test(s.name) : s.name.startsWith(`${semester}-Sem`),
+    );
+  const own = all.filter((s) =>
+    s.name.toUpperCase().split("-").includes(branch),
+  );
+  return (own.length ? own : all)
+    .flatMap((s) => [
+      {
+        label: courseLabel(s.name),
+        subjects: foldersIn(s).filter((n) => !n.choose),
+      },
+      ...electiveGroups(s).map((g) => ({
+        label: g.name,
+        subjects: foldersIn(g),
+      })),
+    ])
+    .filter((g) => g.subjects.length)
+    .map((g) => ({ ...g, subjects: g.subjects.map(parseSubject) }));
+};

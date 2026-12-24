@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, ShieldCheck, UploadCloud } from "lucide-react";
 import { useAuth0 } from "@auth0/auth0-react";
+import axios from "axios";
 
 import FormFields from "./FormFields";
 import FileDropZone from "./FileDropZone";
@@ -14,6 +15,16 @@ import {
   validateFileType,
 } from "../../utils/fileValidation";
 import { incrementResourceCount } from "../../firebase";
+import { resolveLinks, uploadSubjects } from "../../lib/courses";
+
+const EMPTY_FORM = {
+  semester: "",
+  branch: "",
+  subjectId: "",
+  subjectCode: "",
+  subjectName: "",
+  docType: "",
+};
 
 const FileUploadSystem = ({ setDisableWorkSpace }) => {
   const { user, getAccessTokenSilently } = useAuth0();
@@ -23,13 +34,8 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
   const [uploadStatus, setUploadStatus] = useState(null);
   const [error, setError] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [formData, setFormData] = useState({
-    semester: "",
-    branch: "",
-    subjectCode: "",
-    subjectName: "",
-    docType: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [tree, setTree] = useState(null); // null while loading
 
   const fileInputRef = useRef(null);
 
@@ -37,8 +43,27 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     setDisableWorkSpace(true);
   }, [setDisableWorkSpace]);
 
-  const handleFormChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+  useEffect(() => {
+    axios
+      .get(import.meta.env.VITE_FILES_URL)
+      .then((res) => setTree(resolveLinks(res.data)))
+      .catch((loadError) => {
+        // Uploading must still work: the form falls back to the text boxes.
+        console.error("Error loading subjects:", loadError);
+        setTree([]);
+      });
+  }, []);
+
+  const subjectGroups = useMemo(
+    () =>
+      tree && formData.semester && formData.branch
+        ? uploadSubjects(tree, formData.semester, formData.branch)
+        : null,
+    [tree, formData.semester, formData.branch],
+  );
+
+  const handleFormChange = (changes) => {
+    setFormData((prev) => ({ ...prev, ...changes }));
     setError(null);
     setUploadStatus(null);
   };
@@ -106,7 +131,12 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     setUploadStatus(null);
     setError(null);
 
-    const { semester, branch, subjectCode, subjectName, docType } = formData;
+    const details = {
+      ...formData,
+      subjectCode: formData.subjectCode.trim(),
+      subjectName: formData.subjectName.trim(),
+    };
+    const { semester, branch, subjectCode, subjectName, docType } = details;
 
     if (!semester || !subjectCode || !subjectName || !branch || !docType) {
       setError("Please fill all required fields");
@@ -143,7 +173,7 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
           await uploadFile(
             token,
             fileItem,
-            formData,
+            details,
             uploadSessionId,
             userProp,
             (progress) => {
@@ -208,13 +238,7 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     if (allUploaded) {
       setTimeout(() => {
         setFiles([]);
-        setFormData({
-          semester: "",
-          branch: "",
-          subjectCode: "",
-          subjectName: "",
-          docType: "",
-        });
+        setFormData(EMPTY_FORM);
         setUploadStatus(null);
       }, 1800);
     }
@@ -229,8 +253,8 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
   const isFormValid =
     formData.semester &&
     formData.branch &&
-    formData.subjectCode &&
-    formData.subjectName &&
+    formData.subjectCode.trim() &&
+    formData.subjectName.trim() &&
     formData.docType;
 
   return (
@@ -258,7 +282,12 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
         </div>
 
         <div className="space-y-4">
-          <FormFields formData={formData} onChange={handleFormChange} />
+          <FormFields
+            formData={formData}
+            subjectGroups={subjectGroups}
+            loading={!tree}
+            onChange={handleFormChange}
+          />
 
           <FileDropZone
             isDragging={isDragging}
