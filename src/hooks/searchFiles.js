@@ -2,13 +2,16 @@
 
 const searchFiles = (query, data) => {
   const results = [];
+  const seen = new Set(); // electives shared by shortcut appear twice in the tree
 
   const traverse = (node, currentPath = []) => {
     // If node is a file and matches search
     if (
       (node.mimeType === "application/pdf" || node.mimeType === "text/plain") &&
-      node.name.toLowerCase().includes(query.toLowerCase())
+      node.name.toLowerCase().includes(query.toLowerCase()) &&
+      !seen.has(node.id)
     ) {
+      seen.add(node.id);
       results.push({
         ...node,
         path: currentPath,

@@ -11,7 +11,6 @@ import BreadCrumbs from "./BreadCrumbs";
 import SearchBar from "./SearchBar";
 import searchFiles from "../../hooks/searchFiles";
 import { motion } from "framer-motion";
-import searchFolderStructure from "../../hooks/searchFolders";
 import SelectionPopup from "../../components/SelectionPopup";
 import { WindowProvider } from "../../components/FileViewer/WindowContext";
 import WaveLoader from "../../components/Loading";
@@ -20,6 +19,7 @@ import { useOverlay } from "../../contexts/NavigationContext";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Clock3, FileText, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { readSelection, resolveLinks, subjectsFor } from "@/lib/courses";
 
 const RECENT_FILES_KEY = "resources_recent_files";
 const RESOURCES_FOCUS_KEY = "rvce-resources-focus-v1";
@@ -74,163 +74,18 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
     if (!jsonData || jsonData.length === 0) {
       return;
     }
-    if (!filters) {
-      setFilteredFolders(jsonData);
-      return;
+    const selection = readSelection(filters, jsonData);
+    setFilteredFolders(selection ? subjectsFor(selection) : jsonData);
+    // semester was removed, or it gained an elective this student hasn't picked
+    if (filters && (!selection || selection.missing.length > 0)) {
+      setShowFilterDialog(true);
     }
-
-    let arr = [];
-    if (filters.cycle === "C - Cycle") {
-      [
-        "Question Papers",
-        "Chemistry (22CHY12A)",
-        "CAEG (ME112GL)",
-        "Yoga (22HSY18)",
-        "Indian Constitution (22HSE16)",
-        "Maths (22MA11C)",
-        filters.selectedESC,
-        filters.selectedPLC,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(sub, jsonData).forEach((data) =>
-            arr.push(data),
-          );
-        }
-      });
-    } else if (filters.cycle === "P - Cycle") {
-      [
-        "Mechanical Engineering",
-        "Basic Electronics",
-        "Physics (22PHY22C)",
-        "Idea lab (22ME28)",
-        "Principles of C prog (22CS23)",
-        "Maths (22MA21C)",
-        "AI_Foundations_For_Engineers (CI124AT)",
-        filters.selectedETC,
-        filters.selectedKannada,
-        filters.selectedESC,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(sub, jsonData).forEach((data) =>
-            arr.push(data),
-          );
-        }
-      });
-    } else if (filters.cycle === "3-Sem-CSE") {
-      [
-        "OS (CS235AI)",
-        "Maths (MAT231CT)",
-        "DTL (CS237DL)",
-        "DSA (IS233AI)",
-        "ADLD (CS234AI)",
-        "Quantum Computing Essentials (CS236AT)",
-        filters.selectedSem3,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(sub, jsonData).forEach((data) =>
-            arr.push(data),
-          );
-        }
-      });
-    } else if (filters.cycle === "3-Sem-ECE") {
-      [
-        "network",
-        "Maths ECE",
-        "digital",
-        "analog",
-        "Foundations of Engineering Measurements and Safety (EE236AI)",
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(sub, jsonData).forEach((data) =>
-            arr.push(data),
-          );
-        }
-      });
-    } else if (filters.cycle === "4-Sem-CSE") {
-      [
-        "UHV (HS248AT)",
-        "IOT (CS344AI)",
-        "DSE (CS246TG) [NPTEL]",
-        "DMS (CS241AT)",
-        "DAA (CD343AI)",
-        "CN (CY245AT)",
-        "AEC (MUSIC)",
-        filters.selectedSem4,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(sub, jsonData).forEach((data) =>
-            arr.push(data),
-          );
-        }
-      });
-    } else if (filters.cycle === "4-Sem-ECE") {
-      const semScope = searchFolderStructure("4-Sem-ECE", jsonData);
-      [
-        "UHV",
-        "TL & EMW",
-        "Signals And Systems",
-        "NPTEL DBMS",
-        "MCP",
-        "Maths",
-        "Extra Resources",
-        "BIOSAFETY",
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(
-            sub,
-            semScope.length ? semScope : jsonData,
-          ).forEach((data) => arr.push(data));
-        }
-      });
-    } else if (filters.cycle === "5-Sem-CSE") {
-      const semScope = searchFolderStructure("5-Sem-CSE", jsonData);
-      [
-        "TOC",
-        "POME",
-        "DBMS",
-        "AIML",
-        "VAPT (CYX55TBD)",
-        filters.selectedElective,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(
-            sub,
-            semScope.length ? semScope : jsonData,
-          ).forEach((data) => arr.push(data));
-        }
-      });
-    } else if (filters.cycle === "6-Sem-AIML-CSE") {
-      const semScope = searchFolderStructure("6-Sem-AIML-CSE", jsonData);
-      [
-        "HS361TA-(EIPR)",
-        "AI365TDD-(GenAI)",
-        "AI364TA-Cloud Computing",
-        "AI363IA-(NLP)",
-        "AI362IA-(BDT)",
-        filters.selectedInstitutionalElective,
-      ].forEach((sub) => {
-        if (sub) {
-          searchFolderStructure(
-            sub,
-            semScope.length ? semScope : jsonData,
-          ).forEach((data) => arr.push(data));
-        }
-      });
-    }
-    setFilteredFolders(arr);
   }, [jsonData, filters]);
 
   useEffect(() => {
     setDisableWorkSpace(false);
     getFiles();
   }, [setDisableWorkSpace]);
-
-  // 5th sem CSE users who saved filters before electives were added
-  useEffect(() => {
-    if (filters?.cycle === "5-Sem-CSE" && !filters.selectedElective) {
-      setShowFilterDialog(true);
-    }
-  }, [filters]);
 
   useEffect(() => {
     const hasSeenFocus = localStorage.getItem(RESOURCES_FOCUS_KEY) === "true";
@@ -393,7 +248,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
       const res = await axios.get(import.meta.env.VITE_FILES_URL);
       const data = res.data;
 
-      setJsonData(data);
+      setJsonData(resolveLinks(data));
     } catch (error) {
       console.error("Error fetching files:", error);
     } finally {

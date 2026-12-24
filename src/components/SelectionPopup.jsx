@@ -12,7 +12,6 @@ import {
   Layers3,
 } from "lucide-react";
 
-import searchFiles from "../hooks/searchFiles";
 import WaveLoader from "./Loading";
 import FileViewer from "./FileViewer";
 import { Button } from "@/components/ui/button";
@@ -32,41 +31,30 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import {
+  courseLabel,
+  electiveGroups,
+  foldersIn,
+  helpFileIn,
+  readSelection,
+  resolveLinks,
+} from "@/lib/courses";
 import { useOverlay } from "../contexts/NavigationContext";
-
-const institutionalElectives = [
-  "MA266TEU-Mathematical Modelling",
-  "IM266TEQ-Elements of Financial Management",
-  "CV266TEE-Intelligence Transport Systems",
-];
-
-const fifthSemElectives = [
-  "ADVANCED ALGORITHMS",
-  "CLOUD COMPUTING",
-  "NLP",
-  "QUANTUM COMPUTING",
-];
 
 function ChoiceCard({
   title,
   description,
   selected,
-  disabled,
   onClick,
-  isNew = false,
 }) {
   return (
     <button
       type="button"
-      disabled={disabled}
       onClick={onClick}
       aria-pressed={selected}
       className="s-choice"
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="s-title">{title}</span>
-        {isNew && <span className="s-new">New</span>}
-      </span>
+      <span className="s-title">{title}</span>
       {description && <span className="s-choice-note">{description}</span>}
     </button>
   );
@@ -78,18 +66,26 @@ function CourseSelect({ label, value, onValueChange, options, onHelp }) {
       <div className="space-y-3 p-4">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-medium">{label}</p>
-          <Button type="button" variant="ghost" size="icon" onClick={onHelp}>
-            <CircleHelp className="h-4 w-4" />
-          </Button>
+          {onHelp && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={onHelp}
+              aria-label={`Help choosing ${label}`}
+            >
+              <CircleHelp className="h-4 w-4" />
+            </Button>
+          )}
         </div>
         <Select value={value} onValueChange={onValueChange}>
           <SelectTrigger>
-            <SelectValue placeholder={`Select ${label.toLowerCase()}`} />
+            <SelectValue placeholder={"Select a course"} />
           </SelectTrigger>
           <SelectContent>
             {options.map((course) => (
-              <SelectItem key={course} value={course}>
-                {course}
+              <SelectItem key={course.id} value={course.id}>
+                {course.name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -100,46 +96,36 @@ function CourseSelect({ label, value, onValueChange, options, onHelp }) {
 }
 
 function SelectionPopup({ filters, onClose, onSubmit }) {
-  // existing 5th sem users saved before electives existed: jump to the elective step
-  const needsElective =
-    filters?.cycle === "5-Sem-CSE" && !filters.selectedElective;
-  const [currentStep, setCurrentStep] = useState(needsElective ? 2 : 0);
+  const [currentStep, setCurrentStep] = useState(0);
   const [selection, setSelection] = useState({
-    year: "",
-    cycle: "",
-    selectedESC: "",
-    selectedPLC: "",
-    selectedETC: "",
-    selectedKannada: "",
-    selectedSem3: "",
-    selectedSem4: "",
-    selectedInstitutionalElective: "",
-    selectedElective: "",
-    ...(needsElective ? filters : {}),
+    yearId: "",
+    semesterId: "",
+    choices: {},
   });
-  const [escCourses, setEscCourses] = useState([]);
-  const [plcCourses, setPlcCourses] = useState([]);
-  const [etcCourses, setEtcCourses] = useState([]);
-  const [kannadaCourses, setKannadaCourses] = useState([]);
-  const [sem3Courses, setSem3Courses] = useState([]);
-  const [sem4Courses, setSem4Courses] = useState([]);
   const [showHelp, setShowHelp] = useState([false, ""]);
-  const [jsonData, setJsonData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [tree, setTree] = useState([]);
+  const [loading, setLoading] = useState(true);
   const isHelpOpen = showHelp[0];
 
   useOverlay("selectionHelpViewer", isHelpOpen);
 
   useEffect(() => {
     async function getFiles() {
-      setLoading(true);
-
       try {
         const response = await axios.get(import.meta.env.VITE_FILES_URL);
-        const data = response.data;
+        const data = resolveLinks(response.data);
+        setTree(data);
 
-        handleSelect(data);
-        setJsonData(data);
+        // Only an elective is missing: keep the rest and jump to that step.
+        const saved = readSelection(filters, data);
+        if (saved?.missing.length) {
+          setSelection({
+            yearId: saved.year.id,
+            semesterId: saved.semester.id,
+            choices: saved.choices,
+          });
+          setCurrentStep(2);
+        }
       } catch (error) {
         console.error("Error fetching files:", error);
       } finally {
@@ -148,81 +134,13 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
     }
 
     getFiles();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (selection.cycle === "3-Sem-ECE" && selection.selectedSem3 !== "N/A") {
-      setSelection((prev) => ({ ...prev, selectedSem3: "N/A" }));
-    }
-  }, [selection.cycle, selection.selectedSem3]);
-
-  const handleSelect = (data) => {
-    if (!data?.length) {
-      return;
-    }
-
-    const firstYear = data.find((item) => item.name === "1 Year");
-    const secondYear = data.find((item) => item.name === "2 Year");
-
-    if (secondYear) {
-      const sem3 = secondYear.children.find(
-        (item) => item.name === "3-Sem-CSE" || item.name === "3-Sem-ECE",
-      );
-
-      if (sem3) {
-        const basket = sem3.children.find(
-          (item) => item.name === "Basket course",
-        );
-        const basketCourses = basket
-          ? basket.children.map((course) => course.name)
-          : [];
-
-        setSem3Courses(basketCourses);
-        setSem4Courses(basketCourses);
-      }
-    }
-
-    if (firstYear) {
-      const cCycle = firstYear.children.find(
-        (item) => item.name === "C - Cycle",
-      );
-      const pCycle = firstYear.children.find(
-        (item) => item.name === "P - Cycle",
-      );
-
-      if (cCycle) {
-        const esc = cCycle.children.find((item) => item.name === "ESC");
-        const plc = cCycle.children.find(
-          (item) => item.name === "PLC (22PL15X)",
-        );
-        setEscCourses(esc ? esc.children.map((course) => course.name) : []);
-        setPlcCourses(plc ? plc.children.map((course) => course.name) : []);
-      }
-
-      if (pCycle) {
-        const etc = pCycle.children.find(
-          (item) => item.name === "ETC (22EM2XX)",
-        );
-        const kannada = pCycle.children.find(
-          (item) => item.name === "Kannada (22HSXK17)",
-        );
-        const esc = cCycle?.children.find((item) => item.name === "ESC");
-
-        setEscCourses(esc ? esc.children.map((course) => course.name) : []);
-        setEtcCourses(etc ? etc.children.map((course) => course.name) : []);
-        setKannadaCourses(
-          kannada ? kannada.children.map((course) => course.name) : [],
-        );
-      }
-    }
-  };
-
-  const getContent = (text) => {
-    const results = searchFiles(`_which ${text} to choose.txt`, jsonData);
-    return results && results[0]?.webViewLink;
-  };
-
-  const filtered = (list) => list.filter((course) => !course.includes(".txt"));
+  const years = foldersIn({ children: tree });
+  const semesters = foldersIn(years.find((y) => y.id === selection.yearId));
+  const semester = semesters.find((s) => s.id === selection.semesterId);
+  const groups = electiveGroups(semester).filter((g) => foldersIn(g).length);
 
   const steps = useMemo(
     () => [
@@ -243,44 +161,9 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
   );
 
   const isStepComplete = () => {
-    switch (currentStep) {
-      case 0:
-        return selection.year !== "";
-      case 1:
-        return selection.cycle !== "";
-      case 2:
-        if (selection.cycle === "C - Cycle") {
-          return Boolean(selection.selectedESC && selection.selectedPLC);
-        }
-        if (selection.cycle === "P - Cycle") {
-          return Boolean(
-            selection.selectedETC &&
-            selection.selectedKannada &&
-            selection.selectedESC,
-          );
-        }
-        if (selection.cycle === "3-Sem-CSE") {
-          return Boolean(selection.selectedSem3);
-        }
-        if (selection.cycle === "3-Sem-ECE") {
-          return true;
-        }
-        if (selection.cycle === "4-Sem-CSE") {
-          return Boolean(selection.selectedSem4);
-        }
-        if (selection.cycle === "4-Sem-ECE") {
-          return true;
-        }
-        if (selection.cycle === "5-Sem-CSE") {
-          return Boolean(selection.selectedElective);
-        }
-        if (selection.cycle === "6-Sem-AIML-CSE") {
-          return Boolean(selection.selectedInstitutionalElective);
-        }
-        return false;
-      default:
-        return false;
-    }
+    if (currentStep === 0) return Boolean(selection.yearId);
+    if (currentStep === 1) return Boolean(semester);
+    return Boolean(semester) && groups.every((g) => selection.choices[g.id]);
   };
 
   const handleNext = () => {
@@ -289,43 +172,38 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
       return;
     }
 
-    onSubmit(selection);
+    onSubmit({
+      semesterId: selection.semesterId,
+      choices: selection.choices,
+    });
     onClose();
   };
 
   const renderStepContent = () => {
+    if (years.length === 0) {
+      return (
+        <p className="s-surface rounded-lg p-5 text-sm leading-6 text-muted-foreground">
+          Courses could not be loaded. Check your connection and try again.
+        </p>
+      );
+    }
+
     if (currentStep === 0) {
       return (
         <div className="grid gap-3 sm:grid-cols-2">
-          <ChoiceCard
-            title="1st Year"
-            description="C Cycle / P Cycle"
-            selected={selection.year === "1 Year"}
-            onClick={() =>
-              setSelection((prev) => ({ ...prev, year: "1 Year", cycle: "" }))
-            }
-          />
-          <ChoiceCard
-            title="2nd Year"
-            description="3rd / 4th semester"
-            selected={selection.year === "2 Year"}
-            onClick={() =>
-              setSelection((prev) => ({ ...prev, year: "2 Year", cycle: "" }))
-            }
-          />
-          <ChoiceCard
-            title="3rd Year"
-            description="5th / 6th semester"
-            selected={selection.year === "3 Year"}
-            onClick={() =>
-              setSelection((prev) => ({ ...prev, year: "3 Year", cycle: "" }))
-            }
-          />
-          <ChoiceCard
-            title="4th Year"
-            description="Not available yet"
-            disabled
-          />
+          {years.map((year) => (
+            <ChoiceCard
+              key={year.id}
+              title={courseLabel(year.name)}
+              description={foldersIn(year)
+                .map((s) => courseLabel(s.name))
+                .join(", ")}
+              selected={selection.yearId === year.id}
+              onClick={() =>
+                setSelection({ yearId: year.id, semesterId: "", choices: {} })
+              }
+            />
+          ))}
         </div>
       );
     }
@@ -333,209 +211,62 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
     if (currentStep === 1) {
       return (
         <div className="grid gap-3 sm:grid-cols-2">
-          {selection.year === "1 Year" && (
-            <>
+          {semesters.map((item) => {
+            const electives = electiveGroups(item);
+            return (
               <ChoiceCard
-                title="C Cycle"
-                description="ESC + PLC"
-                selected={selection.cycle === "C - Cycle"}
+                key={item.id}
+                title={courseLabel(item.name)}
+                description={
+                  electives.length
+                    ? `Choose ${electives.map((g) => g.name).join(", ")}`
+                    : "No extra selection"
+                }
+                selected={selection.semesterId === item.id}
                 onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "C - Cycle" }))
+                  setSelection((prev) => ({
+                    ...prev,
+                    semesterId: item.id,
+                    choices: {},
+                  }))
                 }
               />
-              <ChoiceCard
-                title="P Cycle"
-                description="ETC + ESC + Kannada"
-                selected={selection.cycle === "P - Cycle"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "P - Cycle" }))
-                }
-              />
-            </>
-          )}
-          {selection.year === "2 Year" && (
-            <>
-              <ChoiceCard
-                title="3rd Sem CSE"
-                description="Basket course required"
-                selected={selection.cycle === "3-Sem-CSE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "3-Sem-CSE" }))
-                }
-              />
-              <ChoiceCard
-                title="3rd Sem ECE"
-                description="No extra selection"
-                selected={selection.cycle === "3-Sem-ECE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "3-Sem-ECE" }))
-                }
-              />
-              <ChoiceCard
-                title="4th Sem CSE"
-                description="Basket course required"
-                isNew
-                selected={selection.cycle === "4-Sem-CSE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "4-Sem-CSE" }))
-                }
-              />
-              <ChoiceCard
-                title="4th Sem ECE"
-                description="Core subjects"
-                isNew
-                selected={selection.cycle === "4-Sem-ECE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "4-Sem-ECE" }))
-                }
-              />
-            </>
-          )}
-          {selection.year === "3 Year" && (
-            <>
-              <ChoiceCard
-                title="5th Sem CSE"
-                description="Core subjects"
-                isNew
-                selected={selection.cycle === "5-Sem-CSE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "5-Sem-CSE" }))
-                }
-              />
-              <ChoiceCard
-                title="6th Sem AIML CSE"
-                description="Institutional elective required"
-                isNew
-                selected={selection.cycle === "6-Sem-AIML-CSE"}
-                onClick={() =>
-                  setSelection((prev) => ({ ...prev, cycle: "6-Sem-AIML-CSE" }))
-                }
-              />
-            </>
-          )}
+            );
+          })}
         </div>
+      );
+    }
+
+    if (groups.length === 0) {
+      return (
+        <p className="s-surface rounded-lg p-5 text-sm leading-6 text-muted-foreground">
+          {semester
+            ? `No extra course filter is needed for ${courseLabel(semester.name)}.`
+            : "Choose your semester first."}
+        </p>
       );
     }
 
     return (
       <div className="space-y-4">
-        {selection.cycle === "C - Cycle" && (
-          <>
+        {groups.map((group) => {
+          const help = helpFileIn(group);
+          return (
             <CourseSelect
-              label="ESC course"
-              value={selection.selectedESC}
+              key={group.id}
+              label={group.name}
+              value={selection.choices[group.id] || ""}
               onValueChange={(value) =>
-                setSelection((prev) => ({ ...prev, selectedESC: value }))
+                setSelection((prev) => ({
+                  ...prev,
+                  choices: { ...prev.choices, [group.id]: value },
+                }))
               }
-              options={filtered(escCourses)}
-              onHelp={() => setShowHelp([true, getContent("esc")])}
+              options={foldersIn(group)}
+              onHelp={help && (() => setShowHelp([true, help.webViewLink]))}
             />
-            <CourseSelect
-              label="PLC course"
-              value={selection.selectedPLC}
-              onValueChange={(value) =>
-                setSelection((prev) => ({ ...prev, selectedPLC: value }))
-              }
-              options={filtered(plcCourses)}
-              onHelp={() => setShowHelp([true, getContent("plc")])}
-            />
-          </>
-        )}
-
-        {selection.cycle === "P - Cycle" && (
-          <>
-            <CourseSelect
-              label="ETC course"
-              value={selection.selectedETC}
-              onValueChange={(value) =>
-                setSelection((prev) => ({ ...prev, selectedETC: value }))
-              }
-              options={filtered(etcCourses)}
-              onHelp={() => setShowHelp([true, getContent("etc")])}
-            />
-            <CourseSelect
-              label="ESC course"
-              value={selection.selectedESC}
-              onValueChange={(value) =>
-                setSelection((prev) => ({ ...prev, selectedESC: value }))
-              }
-              options={filtered(escCourses)}
-              onHelp={() => setShowHelp([true, getContent("esc")])}
-            />
-            <CourseSelect
-              label="Kannada course"
-              value={selection.selectedKannada}
-              onValueChange={(value) =>
-                setSelection((prev) => ({ ...prev, selectedKannada: value }))
-              }
-              options={filtered(kannadaCourses)}
-              onHelp={() => setShowHelp([true, "You Know Na Dude! 😁"])}
-            />
-          </>
-        )}
-
-        {selection.cycle === "3-Sem-CSE" && (
-          <CourseSelect
-            label="Basket course"
-            value={selection.selectedSem3}
-            onValueChange={(value) =>
-              setSelection((prev) => ({ ...prev, selectedSem3: value }))
-            }
-            options={filtered(sem3Courses)}
-            onHelp={() => setShowHelp([true, getContent("basket")])}
-          />
-        )}
-
-        {selection.cycle === "4-Sem-CSE" && (
-          <CourseSelect
-            label="Basket course"
-            value={selection.selectedSem4}
-            onValueChange={(value) =>
-              setSelection((prev) => ({ ...prev, selectedSem4: value }))
-            }
-            options={filtered(sem4Courses)}
-            onHelp={() => setShowHelp([true, getContent("basket")])}
-          />
-        )}
-
-        {selection.cycle === "3-Sem-ECE" && (
-          <p className="s-surface rounded-lg p-5 text-sm leading-6 text-muted-foreground">
-            No extra course filter is needed for 3rd sem ECE.
-          </p>
-        )}
-
-        {selection.cycle === "4-Sem-ECE" && (
-          <p className="s-surface rounded-lg p-5 text-sm leading-6 text-muted-foreground">
-            4th sem ECE uses fixed subject filters.
-          </p>
-        )}
-
-        {selection.cycle === "5-Sem-CSE" && (
-          <CourseSelect
-            label="Elective (XX355TBX)"
-            value={selection.selectedElective}
-            onValueChange={(value) =>
-              setSelection((prev) => ({ ...prev, selectedElective: value }))
-            }
-            options={fifthSemElectives}
-            onHelp={() => {}}
-          />
-        )}
-
-        {selection.cycle === "6-Sem-AIML-CSE" && (
-          <CourseSelect
-            label="Institutional Elective"
-            value={selection.selectedInstitutionalElective}
-            onValueChange={(value) =>
-              setSelection((prev) => ({
-                ...prev,
-                selectedInstitutionalElective: value,
-              }))
-            }
-            options={institutionalElectives}
-            onHelp={() => {}}
-          />
-        )}
+          );
+        })}
       </div>
     );
   };
