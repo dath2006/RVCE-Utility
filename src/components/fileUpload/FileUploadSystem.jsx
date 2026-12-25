@@ -16,6 +16,7 @@ import {
 } from "../../utils/fileValidation";
 import { incrementResourceCount } from "../../firebase";
 import { resolveLinks, uploadSubjects } from "../../lib/courses";
+import { alreadySent } from "../../lib/uploads";
 
 const EMPTY_FORM = {
   semester: "",
@@ -92,7 +93,16 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     }
 
     if (validFiles.length > 0) {
-      setFiles((prev) => [...prev, ...validFiles]);
+      // Choosing the same file twice adds it once.
+      setFiles((prev) => [
+        ...prev,
+        ...validFiles.filter(
+          ({ file }) =>
+            !prev.some(
+              (p) => p.file.name === file.name && p.file.size === file.size,
+            ),
+        ),
+      ]);
     }
   };
 
@@ -127,6 +137,8 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
   }, []);
 
   const handleUpload = async () => {
+    if (files.length && files.every((file) => file.uploaded)) return;
+
     setFiles((prev) => prev.map((file) => ({ ...file, error: null })));
     setUploadStatus(null);
     setError(null);
@@ -153,8 +165,34 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     const uploadSessionId = crypto.randomUUID();
     const uploadResults = [];
 
+    // An upload can reach us even when the browser reports a failure, so check
+    // what was received before sending anything (again).
+    let sent = new Set();
+    try {
+      const { data } = await axios.get(
+        `${import.meta.env.VITE_API_URL}/getData`,
+        {
+          params: { email: user.email },
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 10000,
+        },
+      );
+      sent = alreadySent(
+        files.filter((file) => !file.uploaded),
+        data.resources || [],
+        details,
+      );
+      setFiles((prev) =>
+        prev.map((file) =>
+          sent.has(file.id) ? { ...file, uploaded: true, progress: 100 } : file,
+        ),
+      );
+    } catch (checkError) {
+      console.error("Could not check earlier uploads:", checkError);
+    }
+
     for (const fileItem of files) {
-      if (!fileItem.uploaded && !fileItem.error) {
+      if (!fileItem.uploaded && !sent.has(fileItem.id)) {
         try {
           setFiles((prev) =>
             prev.map((file) =>
@@ -226,20 +264,27 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
     }
 
     const allUploaded =
-      failedUploads.length === 0 && successfulUploads.length > 0;
+      failedUploads.length === 0 && successfulUploads.length + sent.size > 0;
+    const received = [
+      successfulUploads.length &&
+        `${successfulUploads.length} file(s) uploaded and waiting for review.`,
+      sent.size &&
+        `${sent.size} file(s) skipped because we already have them. Rename a file to send a new version.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     setUploadStatus({
       success: allUploaded,
       message: allUploaded
-        ? "All files uploaded successfully!"
-        : `${failedUploads.length} file(s) failed to upload. Please try again.`,
+        ? `${received} You don't need to upload them again.`
+        : `${failedUploads.length} file(s) failed to upload. Please try again. ${received}`,
     });
 
     if (allUploaded) {
       setTimeout(() => {
         setFiles([]);
         setFormData(EMPTY_FORM);
-        setUploadStatus(null);
       }, 1800);
     }
 
