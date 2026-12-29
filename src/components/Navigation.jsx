@@ -5,22 +5,18 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
 import {
   Bot,
-  BookOpen,
-  CalendarCheck2,
   ChevronRight,
   ClipboardList,
   Compass,
   Github,
-  Home,
-  Moon,
   NotepadText,
   Star,
-  Sun,
-  UserRound,
-  Users,
-  Wrench,
 } from "lucide-react";
 
+import { M3eIcon } from "@m3e/react/icon";
+import { M3eIconButton } from "@m3e/react/icon-button";
+
+import ThemePicker from "./ThemePicker";
 import { useGithubStars } from "../hooks/useGithubStars";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -32,14 +28,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-const navItems = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/resources", label: "Resources", icon: BookOpen },
-  { to: "/contributors", label: "Contribute", icon: Users },
-  { to: "/attendance", label: "Attendance", icon: CalendarCheck2, auth: true },
-  { to: "/essentials", label: "Essentials", icon: Wrench },
-];
 
 const utilityItems = [
   {
@@ -75,6 +63,8 @@ function Navigation({
   setShowTodoMenu,
   showAuthCard,
   setShowAuthCard,
+  seed,
+  setSeed,
 }) {
   const location = useLocation();
   const currentPath = location.pathname;
@@ -157,13 +147,6 @@ function Navigation({
     }
   }, [shouldShowMobileStarPrompt]);
 
-  const handleProtectedNavigation = (item, event) => {
-    if (item.auth && !isAuthenticated) {
-      event.preventDefault();
-      setShowAuthCard(!showAuthCard);
-    }
-  };
-
   return (
     <>
       {shouldShowStarPrompt && (
@@ -183,26 +166,6 @@ function Navigation({
             </span>
             <span className="s-brand-name">RV Utility</span>
           </Link>
-
-          <nav className="s-links" aria-label="Primary">
-            {navItems.map((item) => {
-              const isActive =
-                item.to === "/"
-                  ? currentPath === "/"
-                  : currentPath.startsWith(item.to);
-
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={(event) => handleProtectedNavigation(item, event)}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
 
           <div className="s-tools">
             {stars !== null && (
@@ -387,25 +350,20 @@ function Navigation({
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={(event) => {
-                toggleTheme(event.currentTarget);
-              }}
+            <ThemePicker seed={seed} setSeed={setSeed} />
+
+            <M3eIconButton
+              onClick={(event) => toggleTheme(event.currentTarget)}
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
+              <M3eIcon
+                variant="rounded"
+                name={theme === "dark" ? "light_mode" : "dark_mode"}
+              />
+            </M3eIconButton>
 
-            <Button
-              variant="outline"
-              size="icon"
-              className="overflow-hidden rounded-full"
+            <M3eIconButton
+              variant="tonal"
               onClick={() => setShowAuthCard(!showAuthCard)}
               aria-label={
                 isAuthenticated
@@ -417,14 +375,14 @@ function Navigation({
                 <img
                   src={user.picture}
                   alt={user?.name || "User profile"}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full rounded-full object-cover"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <UserRound className="h-5 w-5" />
+                <M3eIcon variant="rounded" name="account_circle" />
               )}
-            </Button>
+            </M3eIconButton>
           </div>
         </div>
       </header>

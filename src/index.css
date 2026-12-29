@@ -28,7 +28,7 @@ body {
 }
 
 /* Ensure scrollable area has room for the bottom bar on mobile */
-@media (max-width: 925px) {
+@media (max-width: 599px) {
   #main-scroll-container {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }

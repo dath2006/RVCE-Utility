@@ -1,7 +1,8 @@
-import React from "react";
+/* eslint-disable react/prop-types */
+
 import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
-import { Layers } from "lucide-react";
+import { M3eFab } from "@m3e/react/fab";
+import { M3eIcon } from "@m3e/react/icon";
 import { useNavigation } from "../contexts/NavigationContext";
 
 const FloatingDrawer = ({ setShowWorkspace }) => {
@@ -10,27 +11,16 @@ const FloatingDrawer = ({ setShowWorkspace }) => {
   // Hide if navigation should be hidden due to active overlays
   if (hideNavigation || activeOverlays.length > 0) return null;
 
-  // Safe-area aware fixed container, rendered in a portal like the bottom bar
   return createPortal(
-    <div
-      className="left-3 fixed"
-      style={{
-        zIndex: 15, // Slightly above bottom bar but below modals
-        left: "0.75rem",
-        bottom: "calc(env(safe-area-inset-bottom, 0px) + 5.5rem)",
-      }}
-    >
-      <motion.button
-        type="button"
+    <div className="app-fab">
+      <M3eFab
+        variant="primary-container"
         onClick={() => setShowWorkspace(true)}
-        className="s-iconbtn s-iconbtn--solid"
-        style={{ width: "3rem", height: "3rem" }}
-        whileTap={{ scale: 0.95 }}
         aria-label="Open workspace"
         title="Open workspace"
       >
-        <Layers className="h-5 w-5" />
-      </motion.button>
+        <M3eIcon variant="rounded" name="layers" />
+      </M3eFab>
     </div>,
     document.body,
   );

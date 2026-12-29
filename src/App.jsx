@@ -273,7 +273,7 @@ function AppContent() {
         onLoadingComplete={() => setLoading(false)}
         screenSize={screenSize}
       /> */}
-      <Toaster position="top-right" richColors closeButton duration={3000} />
+      <Toaster position="bottom-center" closeButton duration={3000} />
       <div
         className={`app-canvas fixed inset-0 transition-all duration-700 delay-500 ease-in-out ${
           loading ? "opacity-0 scale-110" : "opacity-100 scale-100"
@@ -298,6 +298,8 @@ function AppContent() {
                 setShowTodoMenu={setShowTodoMenu}
                 showAuthCard={showAuthCard}
                 setShowAuthCard={setShowAuthCard}
+                seed={seed}
+                setSeed={setSeed}
               />
               <ReactLenis
                 className="flex-1 overflow-y-auto overflow-x-hidden"

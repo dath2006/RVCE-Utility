@@ -1,86 +1,85 @@
 /* eslint-disable react/prop-types */
 
+import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import { BookOpen, CalendarCheck2, Home, Users, Wrench } from "lucide-react";
+import { M3eIcon } from "@m3e/react/icon";
+import { M3eNavBar, M3eNavItem } from "@m3e/react/nav-bar";
+import { M3eNavRail } from "@m3e/react/nav-rail";
 
-import { cn } from "@/lib/utils";
 import { useNavigation } from "../contexts/NavigationContext";
 
 const navItems = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/resources", label: "Resources", icon: BookOpen },
-  { to: "/contributors", label: "Contribute", icon: Users },
-  { to: "/attendance", label: "Attendance", icon: CalendarCheck2, auth: true },
-  { to: "/essentials", label: "Essentials", icon: Wrench },
+  { to: "/", label: "Home", icon: "home" },
+  { to: "/resources", label: "Resources", icon: "menu_book" },
+  { to: "/contributors", label: "Contribute", icon: "group" },
+  { to: "/attendance", label: "Attendance", icon: "event_available", auth: true },
+  { to: "/essentials", label: "Essentials", icon: "construction" },
 ];
 
+const blockingOverlays = new Set([
+  "fileViewer",
+  "resourcesFileViewer",
+  "workspace",
+  "todoMenu",
+  "authCard",
+  "mobileMenu",
+  "essentials",
+  "filterDialog",
+]);
+
+// M3 window classes: navigation bar below 600px, navigation rail from 600px up.
+const wide = window.matchMedia("(min-width: 600px)");
+const subscribe = (onChange) => {
+  wide.addEventListener("change", onChange);
+  return () => wide.removeEventListener("change", onChange);
+};
+
 function BottomBar({ setShowAuthCard, showAuthCard }) {
-  const location = useLocation();
-  const currentPath = location.pathname;
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { isAuthenticated } = useAuth0();
   const { hideNavigation, activeOverlays } = useNavigation();
+  const isWide = useSyncExternalStore(subscribe, () => wide.matches);
 
-  const blockingOverlays = new Set([
-    "fileViewer",
-    "resourcesFileViewer",
-    "workspace",
-    "todoMenu",
-    "authCard",
-    "mobileMenu",
-    "essentials",
-    "filterDialog",
-  ]);
+  // Phones also drop the bar on pages with their own navigation and under overlays.
+  const hideBar =
+    pathname.startsWith("/attendance") ||
+    pathname.startsWith("/contribute") ||
+    activeOverlays.some((id) => blockingOverlays.has(id));
 
-  const hasBlockingOverlay = activeOverlays.some((id) =>
-    blockingOverlays.has(id),
-  );
+  if (hideNavigation || (!isWide && hideBar)) return null;
 
-  const shouldHide =
-    currentPath.startsWith("/attendance") ||
-    currentPath.startsWith("/contribute") ||
-    hideNavigation ||
-    hasBlockingOverlay;
+  // Capture phase: cancelling here stops the element selecting itself, so the route decides.
+  const go = (item) => (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (item.auth && !isAuthenticated) setShowAuthCard(!showAuthCard);
+    else navigate(item.to);
+  };
 
-  if (shouldHide) {
-    return null;
-  }
+  const Container = isWide ? M3eNavRail : M3eNavBar;
 
   return createPortal(
-    <div className="fixed inset-x-0 bottom-0 z-40 px-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.35rem)] pt-1 md:hidden">
-      <nav className="mx-auto grid w-full max-w-[27rem] grid-cols-5 items-center gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-lg shadow-black/5 backdrop-blur-xl">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            item.to === "/"
-              ? currentPath === "/"
-              : currentPath.startsWith(item.to);
-
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={(event) => {
-                if (item.auth && !isAuthenticated) {
-                  event.preventDefault();
-                  setShowAuthCard(!showAuthCard);
-                }
-              }}
-              className={cn(
-                "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium leading-none transition-all duration-200",
-                isActive
-                  ? "bg-primary/90 text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:bg-accent/80 hover:text-accent-foreground",
-              )}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span className="truncate max-[360px]:hidden">{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </div>,
+    <nav aria-label="Primary" className={isWide ? "app-rail" : "app-bar-bottom"}>
+      <Container>
+        {navItems.map((item) => (
+          <M3eNavItem
+            key={item.to}
+            href={item.to}
+            selected={
+              item.to === "/" ? pathname === "/" : pathname.startsWith(item.to)
+            }
+            onClickCapture={go(item)}
+          >
+            <M3eIcon slot="icon" variant="rounded" name={item.icon} />
+            <M3eIcon slot="selected-icon" variant="rounded" name={item.icon} filled />
+            {item.label}
+          </M3eNavItem>
+        ))}
+      </Container>
+    </nav>,
     document.body,
   );
 }
