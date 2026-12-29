@@ -49,7 +49,8 @@ function BottomBar({ setShowAuthCard, showAuthCard }) {
     pathname.startsWith("/contribute") ||
     activeOverlays.some((id) => blockingOverlays.has(id));
 
-  if (hideNavigation || (!isWide && hideBar)) return null;
+  // The wide-screen rail never hides: dialogs and sheets simply cover it.
+  if (!isWide && (hideNavigation || hideBar)) return null;
 
   // Capture phase: cancelling here stops the element selecting itself, so the route decides.
   const go = (item) => (event) => {

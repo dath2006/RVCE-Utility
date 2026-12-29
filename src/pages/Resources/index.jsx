@@ -68,7 +68,6 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
   const lastScrollTopRef = useRef(0);
 
   useOverlay("filterDialog", showFilterDialog);
-  useOverlay("recentPopup", showRecentPopup);
 
   const handleShowFolders = useCallback(() => {
     if (!jsonData || jsonData.length === 0) {
@@ -375,7 +374,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                 )}
 
                 {showRecentPopup && (
-                  <div className="absolute right-0 top-12 z-50 w-[min(92vw,360px)] rounded-xl border border-border/70 bg-popover p-2 text-popover-foreground shadow-xl">
+                  <div className="absolute left-0 top-14 z-50 w-[min(92vw,360px)] rounded-xl border border-border/70 bg-popover p-2 text-popover-foreground shadow-xl">
                     <div className="mb-2 flex items-center justify-between px-2 pt-1">
                       <p className="text-sm font-semibold">Recently Viewed</p>
                       <button

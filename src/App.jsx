@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
@@ -59,6 +60,15 @@ const setThemeTransitionOrigin = (triggerElement) => {
   );
 };
 
+// The circular reveal is the only theme animation: jump every colour fade to its end,
+// including those in web components' shadow roots, which CSS can't reach.
+const finishTransitions = (root = document) => {
+  root.getAnimations().forEach((a) => a.transitionProperty && a.finish());
+  root
+    .querySelectorAll("*")
+    .forEach((el) => el.shadowRoot && finishTransitions(el.shadowRoot));
+};
+
 function AppContent() {
   const [theme, setTheme] = useState(
     () =>
@@ -75,7 +85,6 @@ function AppContent() {
   const [showWorkspace, setShowWorkspace] = useState(false);
   const [showTodoMenu, setShowTodoMenu] = useState(false);
   const [viewerFile, setViewerFile] = useState(null);
-  const [loading] = useState(false);
   const [showAuthCard, setShowAuthCard] = useState(false);
   const [disableWorkSpace, setDisableWorkSpace] = useState(false);
   const screenSize = window.screen.width;
@@ -115,10 +124,15 @@ function AppContent() {
       // flipped but the other has not (that gap is the visible blink).
       document.documentElement.classList.toggle("dark", newTheme === "dark");
       localStorage.setItem("theme", newTheme);
-      setTheme(newTheme);
+      flushSync(() => setTheme(newTheme));
       const m3 = document.querySelector("m3e-theme");
       m3.scheme = newTheme;
-      return m3.updateComplete; // view transition waits for the new tokens
+      // view transition waits for this; a second pass catches fades that children
+      // only start once their parent's colour has landed
+      return m3.updateComplete.then(() => {
+        finishTransitions();
+        finishTransitions();
+      });
     };
 
     const reduceMotion = window.matchMedia(
@@ -150,19 +164,9 @@ function AppContent() {
         screenSize={screenSize}
       /> */}
       <Toaster position="bottom-center" closeButton duration={3000} />
-      <div
-        className={`app-canvas fixed inset-0 transition-all duration-700 delay-500 ease-in-out ${
-          loading ? "opacity-0 scale-110" : "opacity-100 scale-100"
-        }`}
-      />
+      <div className="app-canvas fixed inset-0" />
 
-      <div
-        className={`relative min-h-screen z-10 transition-all  duration-1000 ease-in-out ${
-          loading
-            ? "opacity-0 translate-z-[-50px]"
-            : "opacity-100 translate-z-0"
-        }`}
-      >
+      <div className="relative z-10 min-h-screen">
         <Router>
           <div className="app-root">
             <Analytics />

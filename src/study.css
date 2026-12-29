@@ -350,6 +350,7 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
 
 /* Workspace bottom sheet */
 .s-sheet { isolation: isolate; border-radius: 28px 28px 0 0; background: var(--md-sys-color-surface-container-low); box-shadow: 0 -4px 12px rgb(0 0 0 / 0.18); }
+@media (min-width: 600px) { .s-sheet.fixed { left: 6rem; } } /* clear the navigation rail */
 .s-ws-pad { padding-inline: max(0.75rem, calc((100% - 56rem) / 2)); }
 .s-ws-list { display: grid; gap: 2px; max-width: 56rem; margin: 0 auto; padding: 0; list-style: none; }
 .s-ws-row {
