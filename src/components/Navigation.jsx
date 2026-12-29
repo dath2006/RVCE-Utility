@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import { Bot, ChevronRight, ClipboardList, Compass, NotepadText, Star } from "@/lib/icons";
+import { Bot, ChevronDown, ClipboardList, Compass, NotepadText, Star } from "@/lib/icons";
 import { Github } from "lucide-react";
 
 import { M3eIcon } from "@m3e/react/icon";
@@ -48,6 +48,14 @@ const utilityItems = [
 ];
 
 const GITHUB_STAR_PROMPT_KEY = "rvce-github-star-prompt-done";
+
+// Brand mark: a nine-lobed M3 Expressive "cookie" in the theme colour.
+const cookie = Array.from({ length: 90 }, (_, i) => {
+  const angle = (i / 90) * 2 * Math.PI;
+  const radius = 22 + 1.6 * Math.cos(9 * angle);
+  const x = 24 + radius * Math.cos(angle);
+  return `${x.toFixed(2)},${(24 + radius * Math.sin(angle)).toFixed(2)}`;
+}).join(" ");
 
 function Navigation({
   theme,
@@ -149,15 +157,13 @@ function Navigation({
       <header ref={headerRef} className="s-nav">
         <div className="s-nav-in">
           <Link to="/" className="s-brand" aria-label="RV Utility home">
-            <span className="s-mark">
-              <img
-                src="/logo.svg"
-                alt="RV Utility logo"
-                className="h-6 w-6 object-contain"
-                loading="lazy"
-              />
-            </span>
-            <span className="s-brand-name">RV Utility</span>
+            <svg className="s-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <polygon points={cookie} />
+              <text x="24" y="24" textAnchor="middle" dominantBaseline="central">
+                RV
+              </text>
+            </svg>
+            <span className="s-brand-name">Utility</span>
           </Link>
 
           <div className="s-tools">
@@ -222,11 +228,10 @@ function Navigation({
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
                   className="hidden md:inline-flex"
                 >
                   Utility
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
@@ -251,12 +256,12 @@ function Navigation({
             >
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
-                  className="md:hidden"
+                  className="md:hidden [&_svg]:size-6"
                   aria-label="Open mobile utilities"
                 >
-                  <Compass className="h-5 w-5" />
+                  <Compass />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
