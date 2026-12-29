@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { Award, BarChart3, Download, Sparkles } from "lucide-react";
+import { Award, BarChart3, Download, Sparkles } from "@/lib/icons";
 
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";

@@ -1,15 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  Eye,
-  Flag,
-  ThumbsDown,
-  ThumbsUp,
-  Users,
-  WandSparkles,
-} from "lucide-react";
+import { ArrowRight, Eye, Flag, ThumbsDown, ThumbsUp, Users, WandSparkles } from "@/lib/icons";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";

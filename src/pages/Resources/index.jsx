@@ -17,7 +17,7 @@ import WaveLoader from "../../components/Loading";
 import axios from "axios";
 import { useOverlay } from "../../contexts/NavigationContext";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Clock3, FileText, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Clock3, FileText, SlidersHorizontal } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import { readSelection, resolveLinks, subjectsFor } from "@/lib/courses";
 

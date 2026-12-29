@@ -2,7 +2,7 @@ import React from "react";
 import { useWindowContext } from "./WindowContext";
 import Window from "./Window";
 import MinimizedBar from "./MinimizedBar";
-import { Plus } from "lucide-react";
+import { Plus } from "@/lib/icons";
 
 const WindowManager = ({ children }) => {
   const { windows, addWindow, getActiveWindowCount } = useWindowContext();

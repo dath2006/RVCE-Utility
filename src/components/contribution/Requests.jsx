@@ -3,18 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 import { toast } from "sonner";
-import {
-  CalendarDays,
-  Check,
-  Clock3,
-  Eye,
-  Filter,
-  FolderOpen,
-  Plus,
-  Search,
-  Upload,
-  X,
-} from "lucide-react";
+import { CalendarDays, Check, Clock3, Eye, Filter, FolderOpen, Plus, Search, Upload, X } from "@/lib/icons";
 
 import FilterRequests from "./FilterRequests";
 import AddRequest from "./AddRequest";

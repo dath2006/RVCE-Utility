@@ -2,14 +2,7 @@ import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar } from "react-calendar";
-import { IconButton } from "@mui/material";
-import {
-  AddCircle,
-  Delete,
-  Edit,
-  ArrowBack,
-  ArrowForward,
-} from "@mui/icons-material";
+import { ArrowLeft, ArrowRight, Edit2, PlusCircle, Trash2 } from "@/lib/icons";
 
 import axios from "axios";
 import { toast } from "sonner";
@@ -707,7 +700,7 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
 
             <div className="mb-8 mt-4 flex justify-end">
               <Button onClick={nextStep}>
-                Next <ArrowForward fontSize="small" />
+                Next <ArrowRight size={18} />
               </Button>
             </div>
           </motion.div>
@@ -733,7 +726,7 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
               onClick={() => openCourseModal()}
               className="mb-5 self-start"
             >
-              <AddCircle fontSize="small" /> Add New Course
+              <PlusCircle size={18} /> Add New Course
             </Button>
 
             {courses.length === 0 ? (
@@ -758,20 +751,22 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
                         </div>
                       </div>
                       <div className="flex shrink-0 gap-1">
-                        <IconButton
-                          size="small"
+                        <button
+                          type="button"
+                          className="s-iconbtn"
+                          aria-label="Edit course"
                           onClick={() => openCourseModal(index)}
-                          style={{ color: "var(--primary)" }}
                         >
-                          <Edit fontSize="small" />
-                        </IconButton>
-                        <IconButton
-                          size="small"
+                          <Edit2 size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          className="s-iconbtn s-iconbtn--danger"
+                          aria-label="Delete course"
                           onClick={() => deleteCourse(index)}
-                          style={{ color: "var(--destructive)" }}
                         >
-                          <Delete fontSize="small" />
-                        </IconButton>
+                          <Trash2 size={20} />
+                        </button>
                       </div>
                     </div>
                     <div className="mt-2 space-y-0.5">
@@ -795,10 +790,10 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
 
             <div className="mt-auto flex justify-end gap-3 pt-4">
               <Button variant="outline" onClick={prevStep}>
-                <ArrowBack fontSize="small" /> Back
+                <ArrowLeft size={18} /> Back
               </Button>
               <Button onClick={nextStep}>
-                Next <ArrowForward fontSize="small" />
+                Next <ArrowRight size={18} />
               </Button>
             </div>
           </motion.div>
@@ -941,10 +936,10 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
 
             <div className="mt-auto flex justify-end gap-3 pt-4">
               <Button variant="outline" onClick={prevStep}>
-                <ArrowBack fontSize="small" /> Back
+                <ArrowLeft size={18} /> Back
               </Button>
               <Button onClick={getFinalTimetableData}>
-                Finish <ArrowForward fontSize="small" />
+                Finish <ArrowRight size={18} />
               </Button>
             </div>
           </motion.div>

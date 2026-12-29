@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, Download, LoaderCircle } from "lucide-react";
+import { CheckCircle2, Download, LoaderCircle } from "@/lib/icons";
 
 import FileCard from "./FileCard";
 import FileViewer from "../../components/FileViewer";

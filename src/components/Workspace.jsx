@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Eye, FileText, Maximize2, X } from "lucide-react";
+import { Download, Eye, FileText, Maximize2, X } from "@/lib/icons";
 
 const getSubjectLabel = (file) => {
   if (file?.parentName) return file.parentName;

@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Clock3, Eye, Upload, X } from "lucide-react";
+import { Clock3, Eye, Upload, X } from "@/lib/icons";
 
 import ContributionModalPortal from "./ContributionModalPortal";
 

@@ -1,13 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
-import { theme as styledTheme } from "./styles/theme";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
 import Resources from "./pages/Resources/index";
 import Contributors from "./pages/Contributors";
 import Workspace from "./components/Workspace";
-import GlobalStyles from "./styles/GlobalStyles";
 import FileViewer from "./components/FileViewer";
 import { motion, AnimatePresence } from "framer-motion";
 import Todo from "./components/Todo";
@@ -23,132 +20,6 @@ import { Helmet } from "react-helmet";
 import Essentials from "./pages/Essentials";
 import BottomBar from "./components/BottomBar";
 import { NavigationProvider, useOverlay } from "./contexts/NavigationContext";
-
-const AppContainer = styled.div`
-  min-height: 100vh;
-  padding: 0;
-  margin: 0;
-
-  color: ${(props) => props.theme.text};
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
-  position: relative;
-  overflow-x: hidden;
-
-  &:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: transparent;
-    z-index: 0;
-  }
-
-  & > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (max-width: 640px) {
-    background-size: 900px;
-  }
-`;
-
-const WorkspaceContainer = styled(motion.div)`
-  position: relative;
-  z-index: 999;
-  margin: 2rem auto;
-  max-width: 1200px;
-  width: 90%;
-`;
-
-const WorkspaceOverlay = styled(motion.div)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 998;
-`;
-
-const TodoOverlay = styled(motion.div)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-`;
-
-const TodoContainer = styled(motion.div)`
-  background: ${(props) => props.theme.surface};
-  padding: 2rem;
-  border-radius: 12px;
-
-  overflow-y: auto;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-
-  @media (max-width: 768px) {
-    width: 95%;
-    padding: 1rem;
-    max-height: 80vh;
-    margin: 1rem;
-  }
-`;
-
-const ThemeTransitionStyles = createGlobalStyle`
-  @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-group(root),
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 0.7s;
-    }
-
-    ::view-transition-group(root) {
-      animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-
-    ::view-transition-old(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
-
-    ::view-transition-new(root) {
-      mix-blend-mode: normal;
-      will-change: clip-path, filter;
-      animation: themeButtonReveal 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    }
-
-    @keyframes themeButtonReveal {
-      0% {
-        clip-path: circle(
-          var(--theme-transition-start-radius, 0px) at
-            var(--theme-transition-x, 50vw) var(--theme-transition-y, 50vh)
-        );
-        filter: blur(12px) brightness(1.03);
-      }
-      55% {
-        filter: blur(5px) brightness(1.015);
-      }
-      100% {
-        clip-path: circle(
-          var(--theme-transition-end-radius, 150vmax) at
-            var(--theme-transition-x, 50vw) var(--theme-transition-y, 50vh)
-        );
-        filter: blur(0) brightness(1);
-      }
-    }
-  }
-`;
 
 const overlayVariants = {
   hidden: { opacity: 0 },
@@ -260,14 +131,12 @@ function AppContent() {
   };
 
   return (
-    <ThemeProvider theme={styledTheme}>
+    <>
       {/* <CustomCursor /> */}
       <Helmet>
         <link rel="canonical" href={window.location.href} />
       </Helmet>
 
-      <GlobalStyles />
-      <ThemeTransitionStyles />
       {/* <LoadingScreen
         isLoading={loading}
         onLoadingComplete={() => setLoading(false)}
@@ -288,7 +157,7 @@ function AppContent() {
         }`}
       >
         <Router>
-          <AppContainer>
+          <div className="app-root">
             <Analytics />
             <div className="w-screen h-screen flex flex-col overflow-x-hidden">
               <Navigation
@@ -425,7 +294,8 @@ function AppContent() {
             <AnimatePresence mode="wait">
               {showWorkspace && (
                 <>
-                  <WorkspaceOverlay
+                  <motion.div
+                    className="app-scrim app-scrim--workspace"
                     key="overlay"
                     initial="hidden"
                     animate="visible"
@@ -436,40 +306,45 @@ function AppContent() {
                       handleWorkspaceClose();
                     }}
                   >
-                    <WorkspaceContainer onClick={(e) => e.stopPropagation()}>
+                    <motion.div
+                      className="app-workspace"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <Workspace
                         onClose={() => {
                           handleWorkspaceClose();
                         }}
                         setViewerFile={setViewerFile}
                       />
-                    </WorkspaceContainer>
-                  </WorkspaceOverlay>
+                    </motion.div>
+                  </motion.div>
                 </>
               )}
 
               {showTodoMenu && (
-                <TodoOverlay
+                <motion.div
+                  className="app-scrim app-scrim--todo"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setShowTodoMenu(false)}
                 >
-                  <TodoContainer
+                  <motion.div
+                    className="app-todo"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.9, opacity: 0 }}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Todo onClose={() => setShowTodoMenu(false)} />
-                  </TodoContainer>
-                </TodoOverlay>
+                  </motion.div>
+                </motion.div>
               )}
             </AnimatePresence>
-          </AppContainer>
+          </div>
         </Router>
       </div>
-    </ThemeProvider>
+    </>
   );
 }
 

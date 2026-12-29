@@ -8,17 +8,7 @@ import WaveLoader from "./Loading";
 import { useSwipeable } from "react-swipeable";
 import { cn } from "@/lib/utils";
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  Calendar as CalendarIcon,
-  Clock,
-  PlusCircle,
-  X,
-  Check,
-  AlertTriangle,
-  Trash2,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, PlusCircle, X, Check, AlertTriangle, Trash2 } from "@/lib/icons";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";

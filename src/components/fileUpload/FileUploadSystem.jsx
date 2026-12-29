@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, UploadCloud } from "lucide-react";
+import { CheckCircle2, ShieldCheck, UploadCloud } from "@/lib/icons";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 

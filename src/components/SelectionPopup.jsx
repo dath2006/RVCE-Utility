@@ -3,14 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpenCheck,
-  CircleHelp,
-  GraduationCap,
-  Layers3,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, CircleHelp, GraduationCap, Layers3 } from "@/lib/icons";
 
 import WaveLoader from "./Loading";
 import FileViewer from "./FileViewer";

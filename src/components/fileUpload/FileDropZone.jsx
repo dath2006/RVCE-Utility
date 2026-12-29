@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FileUp, Sparkles } from "lucide-react";
+import { FileUp, Sparkles } from "@/lib/icons";
 
 const fileInputAccept = ".pdf,.doc,.docx,.ppt,.pptx,.txt";
 

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "@/lib/icons";
 import { useWindowContext } from "./WindowContext";
 import WindowControls from "./WindowControls";
 

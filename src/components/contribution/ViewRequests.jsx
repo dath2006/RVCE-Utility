@@ -1,20 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  Book,
-  BookOpenText,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Download,
-  Eye,
-  Info,
-  Plus,
-  Trash2,
-  User,
-  X,
-} from "lucide-react";
+import { Book, BookOpenText, Calendar, Check, ChevronDown, ChevronUp, Clock, Download, Eye, Info, Plus, Trash2, User, X } from "@/lib/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import { toast } from "sonner";

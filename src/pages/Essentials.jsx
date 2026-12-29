@@ -1,18 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import {
-  Award,
-  BookA,
-  Calculator,
-  Calendar,
-  ExternalLink,
-  Github,
-  Languages,
-  Mail,
-  Play,
-  Scale,
-  Star,
-} from "lucide-react";
+import { Award, BookA, Calculator, Calendar, ExternalLink, Languages, Mail, Play, Scale, Star } from "@/lib/icons";
+import { Github } from "lucide-react";
 
 import FileViewer from "../components/FileViewer";
 import { useOverlay } from "../contexts/NavigationContext";

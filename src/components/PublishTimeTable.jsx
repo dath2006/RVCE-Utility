@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
-import { AlertTriangle, Download, TrendingUp, UploadCloud } from "lucide-react";
+import { AlertTriangle, Download, TrendingUp, UploadCloud } from "@/lib/icons";
 
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";

@@ -1,18 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  FilePlus,
-  Calendar,
-  BarChart2,
-  Eye,
-  RefreshCw,
-  Youtube,
-  InfoIcon,
-  LogOut,
-  MessageCircleQuestionIcon,
-  UploadCloud,
-  X,
-} from "lucide-react";
+import { FilePlus, Calendar, BarChart2, Eye, RefreshCw, InfoIcon, LogOut, MessageCircleQuestionIcon, UploadCloud, X } from "@/lib/icons";
+import { Youtube } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { useAuth0 } from "@auth0/auth0-react";

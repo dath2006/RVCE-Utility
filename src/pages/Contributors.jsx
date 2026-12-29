@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
-import { ChevronLeft, ChevronRight, Github, Handshake, Mail } from "lucide-react";
+import { ChevronLeft, ChevronRight, Handshake, Mail } from "@/lib/icons";
+import { Github } from "lucide-react";
 
 import WaveLoader from "../components/Loading";
 

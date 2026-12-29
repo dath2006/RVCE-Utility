@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { AlertCircle, Check, FileText, Loader2, X } from "lucide-react";
+import { AlertCircle, Check, FileText, Loader2, X } from "@/lib/icons";
 
 const formatFileSize = (bytes) => {
   if (bytes === 0) return "0 Bytes";

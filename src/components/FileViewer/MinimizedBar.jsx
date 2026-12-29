@@ -1,6 +1,6 @@
 import React from "react";
 import { useWindowContext } from "./WindowContext";
-import { FileText } from "lucide-react";
+import { FileText } from "@/lib/icons";
 
 const MinimizedBar = () => {
   const { windows, updateWindowState, activateWindow } = useWindowContext();

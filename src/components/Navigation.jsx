@@ -3,15 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import {
-  Bot,
-  ChevronRight,
-  ClipboardList,
-  Compass,
-  Github,
-  NotepadText,
-  Star,
-} from "lucide-react";
+import { Bot, ChevronRight, ClipboardList, Compass, NotepadText, Star } from "@/lib/icons";
+import { Github } from "lucide-react";
 
 import { M3eIcon } from "@m3e/react/icon";
 import { M3eIconButton } from "@m3e/react/icon-button";

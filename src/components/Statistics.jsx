@@ -1,18 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  AlertTriangle,
-  Award,
-  Bell,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Edit2,
-  Percent,
-  X,
-} from "lucide-react";
+import { AlertTriangle, Award, Bell, Calendar, Check, ChevronDown, ChevronUp, Clock, Edit2, Percent, X } from "@/lib/icons";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";

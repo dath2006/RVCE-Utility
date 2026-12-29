@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PlusCircle, CheckCircle2, X, Circle, Trash2 } from "lucide-react";
+import { PlusCircle, CheckCircle2, X, Circle, Trash2 } from "@/lib/icons";
 import { Button } from "./ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { Input } from "./ui/input";

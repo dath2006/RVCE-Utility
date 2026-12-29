@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CalendarDays, FileText, Layers3, Plus, Tag, X } from "lucide-react";
+import { CalendarDays, FileText, Layers3, Plus, Tag, X } from "@/lib/icons";
 
 import ContributionModalPortal from "./ContributionModalPortal";
 import WaveLoader from "../Loading";

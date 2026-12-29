@@ -2,18 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  BarChart2,
-  Calendar,
-  Eye,
-  FilePlus,
-  HelpCircle,
-  InfoIcon,
-  LogOut,
-  MessageCircleQuestionIcon,
-  X,
-  Youtube,
-} from "lucide-react";
+import { BarChart2, Calendar, Eye, FilePlus, HelpCircle, InfoIcon, LogOut, MessageCircleQuestionIcon, X } from "@/lib/icons";
+import { Youtube } from "lucide-react";
 
 import WaveLoader from "../components/Loading";
 import Requests from "../components/contribution/Requests";

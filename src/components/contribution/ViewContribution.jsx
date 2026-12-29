@@ -1,17 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  BarChart2,
-  CalendarDays,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Clock3,
-  Eye,
-  FileText,
-  Layers,
-  User,
-  XCircle,
-} from "lucide-react";
+import { BarChart2, CalendarDays, CheckCircle2, ChevronDown, ChevronUp, Clock3, Eye, FileText, Layers, User, XCircle } from "@/lib/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";

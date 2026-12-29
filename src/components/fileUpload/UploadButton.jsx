@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Loader2, Upload } from "lucide-react";
+import { Loader2, Upload } from "@/lib/icons";
 
 const UploadButton = ({ onClick, disabled, isUploading, fileCount }) => {
   return (
