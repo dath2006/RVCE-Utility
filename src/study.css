@@ -177,9 +177,11 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
     border-radius var(--md-sys-motion-spring-fast-spatial),
     background-color var(--md-sys-motion-spring-fast-effects);
 }
-.s-tile:hover { border-radius: 1.75rem; background: var(--md-sys-color-surface-container-highest); }
+@media (hover: hover) { .s-tile:hover { border-radius: 1.75rem; background: var(--md-sys-color-surface-container-highest); } }
 .s-tile--folder { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-.s-tile--folder:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container)); }
+@media (hover: hover) { .s-tile--folder:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container)); } }
+@media (prefers-reduced-motion: no-preference) { .folder-in { animation: folder-in 0.22s cubic-bezier(0.05, 0.7, 0.1, 1); } }
+@keyframes folder-in { from { transform: translateX(var(--from)); } }
 .s-tile-icon {
   display: inline-flex;
   flex: none;
