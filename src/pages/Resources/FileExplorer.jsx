@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Download, LoaderCircle } from "@/lib/icons";
@@ -116,6 +116,14 @@ const FileExplorer = ({
 
   const currentFolder = getCurrentFolder();
 
+  // deeper folders slide in from the right, parents from the left
+  const depth = currentPath.length;
+  const lastDepth = useRef(depth);
+  const goingUp = depth < lastDepth.current;
+  useEffect(() => {
+    lastDepth.current = depth;
+  }, [depth]);
+
   const onAddToWorkspace = (item) => {
     const exists = JSON.parse(localStorage.getItem("workspace"));
     if (exists && !exists.find((file) => file.id === item.id)) {
@@ -200,7 +208,12 @@ const FileExplorer = ({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-2 pb-[7.5rem] sm:grid-cols-2 sm:gap-3 sm:pb-[6.5rem] lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] lg:gap-4 lg:pb-[5.5rem]">
+      <motion.div
+        key={currentPath.join("/")}
+        initial={{ opacity: 0, x: goingUp ? -32 : 32 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="grid grid-cols-1 gap-2 pb-[7.5rem] sm:grid-cols-2 sm:gap-3 sm:pb-[6.5rem] lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] lg:gap-4 lg:pb-[5.5rem]"
+      >
         {currentFolder.map((item) => (
           <FileCard
             key={item.id}
@@ -214,7 +227,7 @@ const FileExplorer = ({
             setActiveCardId={setActiveCardId}
           />
         ))}
-      </div>
+      </motion.div>
 
       <AnimatePresence>
         {isMobile && viewerFile && viewerFile.webViewLink && (

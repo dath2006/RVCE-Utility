@@ -289,7 +289,7 @@ const PublishTimeTable = () => {
       label: "Published",
       value: analytics.totalPublished,
       icon: UploadCloud,
-      tone: "border-sky-300/40 bg-sky-500/10 text-sky-700 dark:text-sky-200",
+      tone: "border-sky-300/40 bg-sky-500/10 text-sky-700",
     },
     {
       key: "imports",
@@ -303,14 +303,14 @@ const PublishTimeTable = () => {
       label: "Net Score",
       value: analytics.totalScore,
       icon: TrendingUp,
-      tone: "border-violet-300/40 bg-violet-500/10 text-violet-700 dark:text-violet-200",
+      tone: "border-violet-300/40 bg-violet-500/10 text-violet-700",
     },
     {
       key: "reports",
       label: "Reports",
       value: analytics.totalReports,
       icon: AlertTriangle,
-      tone: "border-rose-300/40 bg-rose-500/10 text-rose-700 dark:text-rose-200",
+      tone: "border-rose-300/40 bg-rose-500/10 text-rose-700",
     },
   ];
 
@@ -516,13 +516,13 @@ const PublishTimeTable = () => {
                   <span className="rounded-md border border-emerald-300/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-200">
                     Imports {row.importCount || 0}
                   </span>
-                  <span className="rounded-md border border-sky-300/40 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-200">
+                  <span className="rounded-md border border-sky-300/40 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700">
                     Up {row.upvoteCount || 0}
                   </span>
                   <span className="rounded-md border border-amber-300/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-200">
                     Down {row.downvoteCount || 0}
                   </span>
-                  <span className="rounded-md border border-rose-300/40 bg-rose-500/10 px-2 py-0.5 text-[10px] font-medium text-rose-700 dark:text-rose-200">
+                  <span className="rounded-md border border-rose-300/40 bg-rose-500/10 px-2 py-0.5 text-[10px] font-medium text-rose-700">
                     Reports {row.reportCount || 0}
                   </span>
                 </div>

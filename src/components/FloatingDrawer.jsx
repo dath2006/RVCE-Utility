@@ -14,6 +14,7 @@ const FloatingDrawer = ({ setShowWorkspace }) => {
   return createPortal(
     <div className="app-fab">
       <M3eFab
+        size="small"
         variant="primary-container"
         onClick={() => setShowWorkspace(true)}
         aria-label="Open workspace"

@@ -149,28 +149,24 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
       return;
     }
 
+    // Collapsing shortens the page, so the two thresholds are far apart: otherwise
+    // the header's own height change re-triggers it and it jiggles.
     const handleScroll = () => {
-      const scrollTop = scrollContainer.scrollTop;
-      const delta = scrollTop - lastScrollTopRef.current;
+      const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+      const goingDown = scrollTop > lastScrollTopRef.current;
+      lastScrollTopRef.current = scrollTop;
 
-      if (scrollTop <= 8) {
+      if (scrollTop <= 4) {
         setIsHeaderCollapsed(false);
         setIsHeaderManuallyExpanded(false);
-        lastScrollTopRef.current = scrollTop;
-        return;
-      }
-
-      // Collapse only on deliberate downward scroll past threshold.
-      if (delta > 1 && scrollTop > 40 && !isHeaderManuallyExpanded) {
+      } else if (
+        goingDown &&
+        scrollTop > 80 &&
+        scrollHeight - clientHeight > 160 &&
+        !isHeaderManuallyExpanded
+      ) {
         setIsHeaderCollapsed(true);
       }
-
-      // Re-open automatically only when user reaches near the top.
-      if (delta < -1 && scrollTop < 18 && isHeaderCollapsed) {
-        setIsHeaderCollapsed(false);
-      }
-
-      lastScrollTopRef.current = scrollTop;
     };
 
     scrollContainer.addEventListener("scroll", handleScroll, {

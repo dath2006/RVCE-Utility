@@ -70,9 +70,9 @@ const getAttendanceCardClassName = (attendance, selected) =>
     attendance === "present" &&
       "border-emerald-400/35 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100",
     attendance === "absent" &&
-      "border-rose-400/35 bg-rose-500/10 text-rose-950 dark:text-rose-100",
+      "border-rose-400/35 bg-rose-500/10 text-rose-950",
     attendance === "ignore" &&
-      "border-slate-400/30 bg-slate-500/10 opacity-70 text-slate-700 dark:text-slate-200",
+      "border-slate-400/30 bg-slate-500/10 opacity-70 text-slate-700",
     attendance === "pending" && "border-border/70 s-surface text-foreground",
     selected && "ring-2 ring-ring/50 shadow-lg",
     !selected && "hover:border-primary/40 hover:shadow-lg",
@@ -792,7 +792,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                   }));
                 }
               }}
-              className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
+              className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <X className="h-4 w-4" />
               Absent
@@ -932,7 +932,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                 }),
               );
             }}
-            className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 dark:text-rose-200"
+            className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15"
           >
             <X className="h-4 w-4" />
             All Absent
@@ -1182,13 +1182,13 @@ const MainAttendance = ({ setActiveComponent }) => {
                     label: "Absent",
                     value: dayStats.absent,
                     className:
-                      "border-rose-400/35 bg-rose-500/10 text-rose-700 dark:text-rose-200",
+                      "border-rose-400/35 bg-rose-500/10 text-rose-700",
                   },
                   {
                     label: "Ignored",
                     value: dayStats.ignored,
                     className:
-                      "border-slate-400/35 bg-slate-500/10 text-slate-700 dark:text-slate-200",
+                      "border-slate-400/35 bg-slate-500/10 text-slate-700",
                   },
                 ].map((item) => (
                   <div
