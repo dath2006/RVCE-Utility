@@ -1,16 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React from "react";
-import {
-  Download,
-  Eye,
-  File as FileIcon,
-  FileImage,
-  FileText,
-  Folder,
-  Plus,
-  Presentation,
-  Table2,
-} from "lucide-react";
+import { Download, Eye, File as FileIcon, FileImage, FileText, Folder, Plus, Presentation, Table2 } from "@/lib/icons";
 
 const fileIconFor = (mimeType = "") => {
   if (mimeType.includes("presentation") || mimeType.includes("powerpoint"))
@@ -129,7 +119,7 @@ const FileCard = ({
 
   return (
     <motion.div
-      whileTap={{ scale: 0.985 }}
+      whileTap={{ scale: 0.96 }}
       onClick={handleClick}
       onMouseEnter={
         !isMobile ? () => !isFolder && setActiveCardId(item.id) : undefined

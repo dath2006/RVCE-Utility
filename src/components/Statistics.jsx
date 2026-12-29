@@ -1,18 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  AlertTriangle,
-  Award,
-  Bell,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Edit2,
-  Percent,
-  X,
-} from "lucide-react";
+import { AlertTriangle, Award, Bell, Calendar, Check, ChevronDown, ChevronUp, Clock, Edit2, Percent, X } from "@/lib/icons";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
@@ -157,8 +145,8 @@ const Statistics = () => {
       <div className="flex min-h-[350px] items-center justify-center">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );
@@ -185,7 +173,7 @@ const Statistics = () => {
           transition={{ duration: 0.3 }}
         >
           <Card className="border-border/80 shadow-md">
-            <CardHeader className="gap-4 p-4 sm:p-5">
+            <CardHeader className="gap-3 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <CardTitle className="text-lg">
@@ -229,13 +217,13 @@ const Statistics = () => {
               )}
             </CardHeader>
 
-            <CardContent className="grid grid-cols-2 gap-2 p-4 pt-0 sm:grid-cols-4 sm:p-5 sm:pt-0">
+            <CardContent className="grid grid-cols-2 gap-2 p-4 pt-0 sm:grid-cols-4">
               <div className="rounded-lg border bg-muted/40 p-3 text-center">
                 <Check size={15} className="mx-auto" />
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Present
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.present}
                 </p>
               </div>
@@ -245,7 +233,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Absent
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.absent}
                 </p>
               </div>
@@ -255,7 +243,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Pending
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.pending}
                 </p>
               </div>
@@ -265,7 +253,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Classes
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {effectiveTotalClasses}
                 </p>
               </div>

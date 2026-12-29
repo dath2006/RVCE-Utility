@@ -8,17 +8,7 @@ import WaveLoader from "./Loading";
 import { useSwipeable } from "react-swipeable";
 import { cn } from "@/lib/utils";
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  Calendar as CalendarIcon,
-  Clock,
-  PlusCircle,
-  X,
-  Check,
-  AlertTriangle,
-  Trash2,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, PlusCircle, X, Check, AlertTriangle, Trash2 } from "@/lib/icons";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
@@ -76,13 +66,13 @@ const textareaClassName =
 
 const getAttendanceCardClassName = (attendance, selected) =>
   cn(
-    "relative flex min-h-[92px] w-full flex-col rounded-lg border p-2.5 sm:p-3 text-left shadow-sm transition-[box-shadow,border-color] duration-200",
+    "relative flex min-h-[76px] w-full flex-col rounded-lg border p-2.5 sm:p-3 text-left shadow-sm transition-[box-shadow,border-color] duration-200",
     attendance === "present" &&
       "border-emerald-400/35 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100",
     attendance === "absent" &&
-      "border-rose-400/35 bg-rose-500/10 text-rose-950 dark:text-rose-100",
+      "border-rose-400/35 bg-rose-500/10 text-rose-950",
     attendance === "ignore" &&
-      "border-slate-400/30 bg-slate-500/10 opacity-70 text-slate-700 dark:text-slate-200",
+      "border-slate-400/30 bg-slate-500/10 opacity-70 text-slate-700",
     attendance === "pending" && "border-border/70 s-surface text-foreground",
     selected && "ring-2 ring-ring/50 shadow-lg",
     !selected && "hover:border-primary/40 hover:shadow-lg",
@@ -97,7 +87,7 @@ const getAttendancePillClassName = (percentage, minAttendance) => {
     return "border-amber-500/30 bg-amber-500 text-white";
   }
 
-  return "border-rose-500/30 bg-rose-500 text-white";
+  return "border-destructive bg-destructive text-destructive-foreground";
 };
 
 const AttendanceModalPortal = ({ children }) => {
@@ -531,7 +521,7 @@ const MainAttendance = ({ setActiveComponent }) => {
     <AttendanceModalPortal>
       <motion.div
         className={cn(
-          "fixed inset-0 z-[140] flex bg-foreground/40 backdrop-blur-[2px]",
+          "fixed inset-0 z-[140] flex bg-black/[0.32] backdrop-blur-[2px]",
           mobile
             ? "items-end justify-stretch"
             : "items-center justify-center p-3 sm:p-4",
@@ -802,7 +792,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                   }));
                 }
               }}
-              className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
+              className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <X className="h-4 w-4" />
               Absent
@@ -942,7 +932,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                 }),
               );
             }}
-            className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15 dark:text-rose-200"
+            className="flex items-center justify-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-500/15"
           >
             <X className="h-4 w-4" />
             All Absent
@@ -997,7 +987,7 @@ const MainAttendance = ({ setActiveComponent }) => {
 
   return (
     <div
-      className="flex w-full flex-col gap-6 p-1 sm:p-2"
+      className="flex w-full flex-col gap-3 p-1"
       onClick={() => {
         setShowJump(false);
         setShowCalendar(false);
@@ -1016,8 +1006,8 @@ const MainAttendance = ({ setActiveComponent }) => {
         <div className="s-surface flex min-h-[420px] items-center justify-center rounded-lg">
           <WaveLoader
             size="7em"
-            primaryColor="hsl(var(--primary))"
-            secondaryColor="hsl(var(--sage))"
+            primaryColor="var(--primary)"
+            secondaryColor="var(--sage)"
           />
         </div>
       ) : semEnd ? (
@@ -1044,7 +1034,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                   </button>
 
                   <div>
-                    <p className="text-base font-semibold text-foreground sm:text-4xl sm:font-normal sm:font-display">
+                    <p className="text-base font-semibold text-foreground sm:text-xl">
                       {d.format(date, "ddd, MMM DD YYYY")}
                     </p>
                   </div>
@@ -1192,13 +1182,13 @@ const MainAttendance = ({ setActiveComponent }) => {
                     label: "Absent",
                     value: dayStats.absent,
                     className:
-                      "border-rose-400/35 bg-rose-500/10 text-rose-700 dark:text-rose-200",
+                      "border-rose-400/35 bg-rose-500/10 text-rose-700",
                   },
                   {
                     label: "Ignored",
                     value: dayStats.ignored,
                     className:
-                      "border-slate-400/35 bg-slate-500/10 text-slate-700 dark:text-slate-200",
+                      "border-slate-400/35 bg-slate-500/10 text-slate-700",
                   },
                 ].map((item) => (
                   <div
@@ -1211,7 +1201,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                     <p className="text-xs font-medium sm:text-sm">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-lg font-semibold leading-none sm:mt-2 sm:text-2xl">
+                    <p className="mt-1 text-lg font-semibold leading-none sm:text-xl">
                       {item.value}
                     </p>
                   </div>
@@ -1343,7 +1333,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                 ) : (
                   <motion.div
                     variants={staggerItem}
-                    className="col-span-full rounded-lg border border-dashed border-border/70 bg-muted/20 px-6 py-10 text-center text-sm text-muted-foreground"
+                    className="col-span-full rounded-lg border border-dashed border-border/70 bg-muted/20 px-6 py-6 text-center text-sm text-muted-foreground"
                   >
                     No classes scheduled for this day.
                   </motion.div>

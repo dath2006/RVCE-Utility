@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/lib/icons";
 
 const fieldBaseClass =
   "w-full rounded-lg border border-border/70 bg-background/85 px-3 py-2.5 text-sm text-foreground shadow-sm transition focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20";
@@ -97,7 +97,7 @@ const FormFields = ({ formData, subjectGroups, loading, onChange }) => {
       </div>
 
       {subjectGroups?.length !== 0 && (
-        <div className="space-y-1.5 sm:col-span-2">
+        <div className="space-y-1.5">
           <label
             htmlFor="upload-subject"
             className="text-sm font-medium text-muted-foreground"
@@ -177,11 +177,11 @@ const FormFields = ({ formData, subjectGroups, loading, onChange }) => {
         </>
       )}
 
-      <div className="space-y-1.5 sm:col-span-2">
+      <div className="space-y-1.5">
         <label className="text-sm font-medium text-muted-foreground">
           Document Type
         </label>
-        <div className="relative max-w-sm">
+        <div className="relative">
           <select
             value={formData.docType}
             onChange={(e) => onChange({ docType: e.target.value })}

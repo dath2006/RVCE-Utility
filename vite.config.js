@@ -22,7 +22,7 @@ export default defineConfig({
         name: "RV Utility",
         short_name: "RV Utility",
         description: "RV Resource Portal",
-        theme_color: "#ffffff",
+        theme_color: "#fbf8fe",
         icons: [
           {
             src: "logo192.png",
@@ -38,7 +38,7 @@ export default defineConfig({
         ],
         start_url: "/",
         display: "standalone",
-        background_color: "#ffffff",
+        background_color: "#fbf8fe",
       },
     }),
   ],

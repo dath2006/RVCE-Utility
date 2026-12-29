@@ -1,17 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  BarChart2,
-  CalendarDays,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Clock3,
-  Eye,
-  FileText,
-  Layers,
-  User,
-  XCircle,
-} from "lucide-react";
+import { BarChart2, CalendarDays, CheckCircle2, ChevronDown, ChevronUp, Clock3, Eye, FileText, Layers, User, XCircle } from "@/lib/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
@@ -139,7 +127,7 @@ const ViewContribution = ({ userRank }) => {
   }
 
   return (
-    <div className="w-full p-4 sm:p-5">
+    <div className="w-full p-3">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="s-h2">Your Contributions</h2>
@@ -161,7 +149,7 @@ const ViewContribution = ({ userRank }) => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Accepted
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.approved}
           </p>
         </div>
@@ -169,7 +157,7 @@ const ViewContribution = ({ userRank }) => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Rejected
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.rejected}
           </p>
         </div>
@@ -177,7 +165,7 @@ const ViewContribution = ({ userRank }) => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Pending
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.pending}
           </p>
         </div>
@@ -185,14 +173,14 @@ const ViewContribution = ({ userRank }) => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Total Files
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.total}
           </p>
         </div>
       </div>
 
       {resources.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center justify-center rounded-lg border border-dashed border-border/80 bg-muted/30 py-14 text-center">
+        <div className="mt-6 flex flex-col items-center justify-center rounded-lg border border-dashed border-border/80 bg-muted/30 py-8 text-center">
           <FileText className="h-10 w-10 text-muted-foreground" />
           <h3 className="mt-4 text-xl font-medium">No contributions yet</h3>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">

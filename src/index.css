@@ -28,7 +28,7 @@ body {
 }
 
 /* Ensure scrollable area has room for the bottom bar on mobile */
-@media (max-width: 925px) {
+@media (max-width: 599px) {
   #main-scroll-container {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
@@ -45,15 +45,29 @@ body {
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 1px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 3px;
+/* Scrollbar: themed pill thumb that thickens on hover. Mouse devices only, so phones keep their own.
+   Chrome ignores ::-webkit-scrollbar when the standard properties are set, hence the reset. */
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html body, html body * { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 14px; height: 14px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      min-width: 48px;
+      min-height: 48px;
+      border: 4px solid transparent;
+      border-radius: 9999px;
+      background-clip: padding-box;
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+    }
+    ::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: color-mix(in srgb, var(--md-sys-color-primary) 75%, transparent); }
+    ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--md-sys-color-primary); }
+    /* the page scrolls under the fixed top bar: start the track below it */
+    #main-scroll-container::-webkit-scrollbar-track { margin-top: 4rem; }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent) transparent; }
+  }
 }
 @layer base {
   * {
@@ -182,7 +196,7 @@ body {
   width: 100%;
   border: 0;
   background: transparent;
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   font-size: 0.95rem;
 }
 
@@ -195,23 +209,23 @@ body {
 .shadcn-calendar .react-calendar__navigation button {
   min-width: 2.25rem;
   border-radius: 0.5rem;
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   transition: background-color 0.2s ease;
 }
 
 .shadcn-calendar .react-calendar__navigation button:hover {
-  background: hsl(var(--accent));
+  background: var(--accent);
 }
 
 .shadcn-calendar .react-calendar__navigation button:disabled {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   cursor: not-allowed;
 }
 
 .shadcn-calendar .react-calendar__month-view__weekdays {
   text-transform: uppercase;
   font-size: 0.7rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   font-weight: 600;
   text-align: center;
 }
@@ -231,27 +245,30 @@ body {
 }
 
 .shadcn-calendar .react-calendar__tile:hover {
-  background: hsl(var(--accent));
+  background: var(--accent);
 }
 
 .shadcn-calendar .react-calendar__month-view__days__day--neighboringMonth {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   opacity: 0.6;
 }
 
 .shadcn-calendar .react-calendar__tile--now {
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
+  background: var(--secondary);
+  color: var(--secondary-foreground);
   font-weight: 600;
 }
 
 .shadcn-calendar .react-calendar__tile--active,
 .shadcn-calendar .react-calendar__tile--hasActive {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .shadcn-calendar .react-calendar__tile--active:hover,
 .shadcn-calendar .react-calendar__tile--hasActive:hover {
-  background: hsl(var(--primary));
+  background: var(--primary);
 }
+
+/* Native controls follow the theme */
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--md-sys-color-primary); }

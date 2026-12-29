@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { LoaderCircle, Maximize2, Minimize2, RotateCw, Search, X } from "lucide-react";
+import { LoaderCircle, Maximize2, Minimize2, RotateCw, Search, X } from "@/lib/icons";
 import { motion, AnimatePresence } from "framer-motion";
 
 const iconButtonClass = "s-iconbtn";

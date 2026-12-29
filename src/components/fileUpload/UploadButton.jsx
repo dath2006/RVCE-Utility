@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Loader2, Upload } from "lucide-react";
+import { Loader2, Upload } from "@/lib/icons";
 
 const UploadButton = ({ onClick, disabled, isUploading, fileCount }) => {
   return (
@@ -9,7 +9,7 @@ const UploadButton = ({ onClick, disabled, isUploading, fileCount }) => {
       whileTap={!disabled ? { scale: 0.99 } : {}}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition ${
+      className={`inline-flex w-full items-center sm:w-auto justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition ${
         disabled
           ? "cursor-not-allowed border border-border/70 bg-muted/50 text-muted-foreground"
           : "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"

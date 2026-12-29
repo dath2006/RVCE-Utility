@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
-import { AlertTriangle, Download, TrendingUp, UploadCloud } from "lucide-react";
+import { AlertTriangle, Download, TrendingUp, UploadCloud } from "@/lib/icons";
 
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -289,7 +289,7 @@ const PublishTimeTable = () => {
       label: "Published",
       value: analytics.totalPublished,
       icon: UploadCloud,
-      tone: "border-sky-300/40 bg-sky-500/10 text-sky-700 dark:text-sky-200",
+      tone: "border-sky-300/40 bg-sky-500/10 text-sky-700",
     },
     {
       key: "imports",
@@ -303,14 +303,14 @@ const PublishTimeTable = () => {
       label: "Net Score",
       value: analytics.totalScore,
       icon: TrendingUp,
-      tone: "border-violet-300/40 bg-violet-500/10 text-violet-700 dark:text-violet-200",
+      tone: "border-violet-300/40 bg-violet-500/10 text-violet-700",
     },
     {
       key: "reports",
       label: "Reports",
       value: analytics.totalReports,
       icon: AlertTriangle,
-      tone: "border-rose-300/40 bg-rose-500/10 text-rose-700 dark:text-rose-200",
+      tone: "border-rose-300/40 bg-rose-500/10 text-rose-700",
     },
   ];
 
@@ -346,7 +346,7 @@ const PublishTimeTable = () => {
             </p>
           </div>
         ) : alreadyPublishedCurrentTimetable ? (
-          <div className="rounded-lg border border-amber-300/60 bg-amber-100/40 p-4 text-amber-900">
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-amber-800">
             <p className="text-sm font-semibold">Already Published</p>
             <p className="mt-1 text-sm">
               Your current timetable is already published to the community.
@@ -516,13 +516,13 @@ const PublishTimeTable = () => {
                   <span className="rounded-md border border-emerald-300/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-200">
                     Imports {row.importCount || 0}
                   </span>
-                  <span className="rounded-md border border-sky-300/40 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-200">
+                  <span className="rounded-md border border-sky-300/40 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700">
                     Up {row.upvoteCount || 0}
                   </span>
                   <span className="rounded-md border border-amber-300/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-200">
                     Down {row.downvoteCount || 0}
                   </span>
-                  <span className="rounded-md border border-rose-300/40 bg-rose-500/10 px-2 py-0.5 text-[10px] font-medium text-rose-700 dark:text-rose-200">
+                  <span className="rounded-md border border-rose-300/40 bg-rose-500/10 px-2 py-0.5 text-[10px] font-medium text-rose-700">
                     Reports {row.reportCount || 0}
                   </span>
                 </div>

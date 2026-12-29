@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CalendarDays, FileText, Layers3, Plus, Tag, X } from "lucide-react";
+import { CalendarDays, FileText, Layers3, Plus, Tag, X } from "@/lib/icons";
 
 import ContributionModalPortal from "./ContributionModalPortal";
 import WaveLoader from "../Loading";
@@ -22,7 +22,7 @@ const AddRequest = ({
   return (
     <ContributionModalPortal>
       <motion.div
-        className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+        className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}

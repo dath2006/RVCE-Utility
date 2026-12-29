@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  CircleMinus,
-  Minimize2,
-  Maximize2,
-  X,
-  Layout as LayoutSplit,
-  RotateCcw,
-} from "lucide-react";
+import { CircleMinus, Minimize2, Maximize2, X, Layout as LayoutSplit, RotateCcw } from "@/lib/icons";
 import { useWindowContext } from "./WindowContext";
 
 const WindowControls = ({

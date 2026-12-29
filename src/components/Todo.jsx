@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PlusCircle, CheckCircle2, X, Circle, Trash2 } from "lucide-react";
+import { PlusCircle, CheckCircle2, X, Circle, Trash2 } from "@/lib/icons";
 import { Button } from "./ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { Input } from "./ui/input";
@@ -52,7 +52,7 @@ function Todo() {
       animate={{ opacity: 1, y: 0 }}
       className="w-full max-w-2xl"
     >
-      <Card className="overflow-hidden border-border/70 s-surface shadow-lg">
+      <Card className="overflow-hidden rounded-2xl bg-popover">
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <CardTitle className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -85,14 +85,14 @@ function Todo() {
                 value={newTodo}
                 onChange={(e) => setNewTodo(e.target.value)}
                 placeholder="What needs to be done?"
-                className="h-10 sm:h-11"
               />
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <Button
-                  className="h-10 w-full gap-2 sm:h-11 sm:w-auto"
+                  size="lg"
+                  className="w-full gap-2 sm:w-auto"
                   type="submit"
                 >
                   <PlusCircle className="h-4 w-4" />

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "@/lib/icons";
 import { useWindowContext } from "./WindowContext";
 import WindowControls from "./WindowControls";
 
@@ -17,6 +17,7 @@ const getInitialSize = () => {
 
 const Window = ({ data }) => {
   const {
+    windows,
     updateWindowPosition,
     updateWindowState,
     removeWindow,
@@ -284,6 +285,8 @@ const Window = ({ data }) => {
     return null;
   }
 
+  // full-height windows stop above the minimised documents toolbar
+  const bottom = windows.some((w) => w.state === "minimized") ? "5rem" : 0;
   let positionStyle = {};
   let sizeClasses = "";
 
@@ -293,27 +296,27 @@ const Window = ({ data }) => {
         top: 0,
         left: 0,
         right: 0,
-        bottom: 0,
+        bottom,
       };
-      sizeClasses = "h-full w-full rounded-none";
+      sizeClasses = "rounded-none";
       break;
     case "split-left":
       positionStyle = {
         top: 0,
         left: 0,
-        bottom: 0,
+        bottom,
         width: "var(--split-position, 50%)",
       };
-      sizeClasses = "h-full";
+      sizeClasses = "rounded-none";
       break;
     case "split-right":
       positionStyle = {
         top: 0,
         right: 0,
-        bottom: 0,
+        bottom,
         width: "calc(100% - var(--split-position, 50%))",
       };
-      sizeClasses = "h-full";
+      sizeClasses = "rounded-none";
       break;
     default:
       positionStyle = {

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { useAuth0 } from "@auth0/auth0-react";
-import { ChevronLeft, ChevronRight, Github, Handshake, Mail } from "lucide-react";
+import { ChevronLeft, ChevronRight, Handshake, Mail } from "@/lib/icons";
+import { Github } from "lucide-react";
 
 import WaveLoader from "../components/Loading";
 
@@ -198,8 +199,8 @@ const Contributors = ({
       <div className="flex min-h-[60vh] items-center justify-center">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );
@@ -207,7 +208,7 @@ const Contributors = ({
 
   return (
     <main
-      className="s-wrap"
+      className="s-compact s-wrap"
       style={{ paddingTop: "calc(var(--app-nav-offset, 88px) + 2rem)" }}
     >
       <header className="s-stack">

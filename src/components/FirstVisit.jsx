@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EceNotice from "./EceNotice";
 import { useNavigate } from "react-router-dom";
 
 import SelectionPopup from "./SelectionPopup";
@@ -49,6 +50,7 @@ function FirstVisit() {
               Explore community updates
             </button>
           </div>
+          <EceNotice />
         </div>
 
         <div className="s-panel s-panel--flush grain">

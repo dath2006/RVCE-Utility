@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, UploadCloud } from "lucide-react";
+import { CheckCircle2, ShieldCheck, UploadCloud } from "@/lib/icons";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 
@@ -309,8 +309,8 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
       transition={{ duration: 0.25 }}
       className="mx-auto w-full max-w-5xl"
     >
-      <div className="p-4 sm:p-6">
-        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <div className="p-3">
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="s-h2">
               Upload Study Material
@@ -326,7 +326,7 @@ const FileUploadSystem = ({ setDisableWorkSpace }) => {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           <FormFields
             formData={formData}
             subjectGroups={subjectGroups}

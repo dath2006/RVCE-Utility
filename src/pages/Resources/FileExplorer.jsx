@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, Download, LoaderCircle } from "lucide-react";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
+import { CheckCircle2, Download, LoaderCircle } from "@/lib/icons";
 
 import FileCard from "./FileCard";
 import FileViewer from "../../components/FileViewer";
@@ -11,6 +11,19 @@ import { useOverlay } from "../../contexts/NavigationContext";
 
 const RECENT_FILES_KEY = "resources_recent_files";
 const MAX_RECENT_FILES = 10;
+
+// Folder change: the old grid slips away, the new cards spring in one after another.
+// dir is 1 going deeper and -1 going back up.
+const leaving = {
+  exit: (dir) => ({ opacity: 0, x: -40 * dir, transition: { duration: 0.14, ease: [0.3, 0, 1, 1] } }),
+};
+const arrive = (index) => {
+  const delay = 0.04 + Math.min(index, 7) * 0.035;
+  return { type: "spring", stiffness: 380, damping: 24, delay, opacity: { duration: 0.18, delay } };
+};
+
+const GRID =
+  "grid grid-cols-1 gap-2 pb-[7.5rem] sm:grid-cols-2 sm:gap-3 sm:pb-[6.5rem] lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] lg:gap-4 lg:pb-[5.5rem]";
 
 const FileExplorer = ({
   currentPath,
@@ -115,6 +128,15 @@ const FileExplorer = ({
   };
 
   const currentFolder = getCurrentFolder();
+  const [isTouch] = useState(() => window.matchMedia("(hover: none)").matches);
+
+  // deeper folders slide in from the right, parents from the left
+  const depth = currentPath.length;
+  const lastDepth = useRef(depth);
+  const dir = depth < lastDepth.current ? -1 : 1;
+  useEffect(() => {
+    lastDepth.current = depth;
+  }, [depth]);
 
   const onAddToWorkspace = (item) => {
     const exists = JSON.parse(localStorage.getItem("workspace"));
@@ -198,23 +220,58 @@ const FileExplorer = ({
     setViewerFile(null);
   };
 
+  const card = (item, key) => (
+    <FileCard
+      key={key}
+      item={item}
+      isSearchResult={Boolean(searchQuery)}
+      onNavigate={() => onPathChange([...currentPath, item.name])}
+      onAddToWorkspace={onAddToWorkspace}
+      onDownload={() => onDownload(item)}
+      onView={onView}
+      activeCardId={activeCardId}
+      setActiveCardId={setActiveCardId}
+    />
+  );
+
   return (
     <>
-      <div className="grid grid-cols-1 gap-2 pb-[7.5rem] sm:grid-cols-2 sm:gap-3 sm:pb-[6.5rem] lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] lg:gap-4 lg:pb-[5.5rem]">
-        {currentFolder.map((item) => (
-          <FileCard
-            key={item.id}
-            item={item}
-            isSearchResult={Boolean(searchQuery)}
-            onNavigate={() => onPathChange([...currentPath, item.name])}
-            onAddToWorkspace={onAddToWorkspace}
-            onDownload={() => onDownload(item)}
-            onView={onView}
-            activeCardId={activeCardId}
-            setActiveCardId={setActiveCardId}
-          />
-        ))}
-      </div>
+      {isTouch ? (
+        // phones: one CSS slide, fully opaque, so nothing blinks or waits on JavaScript
+        <div
+          key={currentPath.join("/")}
+          className={`folder-in ${GRID}`}
+          style={{ "--from": `${24 * dir}px` }}
+        >
+          {currentFolder.map((item) => card(item, item.id))}
+        </div>
+      ) : (
+        <MotionConfig reducedMotion="user">
+          <div className="relative">
+            <AnimatePresence mode="popLayout" custom={dir}>
+              <motion.div
+                key={currentPath.join("/")}
+                custom={dir}
+                variants={leaving}
+                exit="exit"
+                className={GRID}
+              >
+                {currentFolder.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    className="grid"
+                    initial={{ opacity: 0, x: 48 * dir, y: 12, scale: 0.92 }}
+                    animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                    transition={arrive(index)}
+                  >
+                    {card(item)}
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </MotionConfig>
+      )}
 
       <AnimatePresence>
         {isMobile && viewerFile && viewerFile.webViewLink && (

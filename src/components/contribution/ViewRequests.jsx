@@ -1,20 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  Book,
-  BookOpenText,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Download,
-  Eye,
-  Info,
-  Plus,
-  Trash2,
-  User,
-  X,
-} from "lucide-react";
+import { Book, BookOpenText, Calendar, Check, ChevronDown, ChevronUp, Clock, Download, Eye, Info, Plus, Trash2, User, X } from "@/lib/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import { toast } from "sonner";
@@ -425,7 +410,7 @@ const ViewRequests = () => {
   }
 
   return (
-    <div className="w-full p-4 sm:p-5">
+    <div className="w-full p-3">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="s-h2">Your Requests</h2>
@@ -453,7 +438,7 @@ const ViewRequests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Pending
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.pending}
           </p>
         </div>
@@ -461,7 +446,7 @@ const ViewRequests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Reviewing
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.reviewing}
           </p>
         </div>
@@ -469,7 +454,7 @@ const ViewRequests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Completed
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.completed}
           </p>
         </div>
@@ -477,14 +462,14 @@ const ViewRequests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs">
             Total
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {stats.total}
           </p>
         </div>
       </div>
 
       {requests.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center justify-center rounded-lg border border-dashed border-border/80 bg-muted/30 py-14 text-center">
+        <div className="mt-6 flex flex-col items-center justify-center rounded-lg border border-dashed border-border/80 bg-muted/30 py-8 text-center">
           <Book className="h-10 w-10 text-muted-foreground" />
           <h3 className="mt-4 text-xl font-medium">No requests yet</h3>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
@@ -829,7 +814,7 @@ const ViewRequests = () => {
         {deleteRequestId && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -863,7 +848,7 @@ const ViewRequests = () => {
                     <button
                       type="button"
                       onClick={() => handleDeleteRequest(deleteRequestId)}
-                      className="flex-1 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-rose-700"
+                      className="flex-1 rounded-lg bg-destructive px-4 py-2.5 text-sm font-medium text-destructive-foreground transition hover:bg-destructive/90"
                     >
                       Delete
                     </button>
@@ -879,7 +864,7 @@ const ViewRequests = () => {
         {showPreviewModal && previewFile && previewAction && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -960,10 +945,10 @@ const ViewRequests = () => {
                         (previewAction.type === "rejected" &&
                           !rejectComment.trim())
                       }
-                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50 ${
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 ${
                         previewAction.type === "approved"
-                          ? "bg-emerald-600 hover:bg-emerald-700"
-                          : "bg-rose-600 hover:bg-rose-700"
+                          ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                          : "bg-destructive text-destructive-foreground hover:bg-destructive/90"
                       }`}
                     >
                       {isActionLoading

@@ -3,24 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import {
-  Bot,
-  BookOpen,
-  CalendarCheck2,
-  ChevronRight,
-  ClipboardList,
-  Compass,
-  Github,
-  Home,
-  Moon,
-  NotepadText,
-  Star,
-  Sun,
-  UserRound,
-  Users,
-  Wrench,
-} from "lucide-react";
+import { Bot, ChevronDown, ClipboardList, Compass, NotepadText, Star } from "@/lib/icons";
+import { Github } from "lucide-react";
 
+import { M3eIcon } from "@m3e/react/icon";
+import { M3eIconButton } from "@m3e/react/icon-button";
+
+import ThemePicker from "./ThemePicker";
 import { useGithubStars } from "../hooks/useGithubStars";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -32,14 +21,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-const navItems = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/resources", label: "Resources", icon: BookOpen },
-  { to: "/contributors", label: "Contribute", icon: Users },
-  { to: "/attendance", label: "Attendance", icon: CalendarCheck2, auth: true },
-  { to: "/essentials", label: "Essentials", icon: Wrench },
-];
 
 const utilityItems = [
   {
@@ -68,6 +49,14 @@ const utilityItems = [
 
 const GITHUB_STAR_PROMPT_KEY = "rvce-github-star-prompt-done";
 
+// Brand mark: a nine-lobed M3 Expressive "cookie" in the theme colour.
+const cookie = Array.from({ length: 90 }, (_, i) => {
+  const angle = (i / 90) * 2 * Math.PI;
+  const radius = 22 + 1.6 * Math.cos(9 * angle);
+  const x = 24 + radius * Math.cos(angle);
+  return `${x.toFixed(2)},${(24 + radius * Math.sin(angle)).toFixed(2)}`;
+}).join(" ");
+
 function Navigation({
   theme,
   toggleTheme,
@@ -75,6 +64,8 @@ function Navigation({
   setShowTodoMenu,
   showAuthCard,
   setShowAuthCard,
+  seed,
+  setSeed,
 }) {
   const location = useLocation();
   const currentPath = location.pathname;
@@ -157,52 +148,23 @@ function Navigation({
     }
   }, [shouldShowMobileStarPrompt]);
 
-  const handleProtectedNavigation = (item, event) => {
-    if (item.auth && !isAuthenticated) {
-      event.preventDefault();
-      setShowAuthCard(!showAuthCard);
-    }
-  };
-
   return (
     <>
       {shouldShowStarPrompt && (
-        <div className="pointer-events-none fixed inset-0 z-[80] hidden bg-foreground/30 backdrop-blur-[1px] sm:block" />
+        <div className="pointer-events-none fixed inset-0 z-[80] hidden bg-black/[0.32] backdrop-blur-[1px] sm:block" />
       )}
 
       <header ref={headerRef} className="s-nav">
         <div className="s-nav-in">
           <Link to="/" className="s-brand" aria-label="RV Utility home">
-            <span className="s-mark">
-              <img
-                src="/logo.svg"
-                alt="RV Utility logo"
-                className="h-6 w-6 object-contain"
-                loading="lazy"
-              />
-            </span>
-            <span className="s-brand-name">RV Utility</span>
+            <svg className="s-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <polygon points={cookie} />
+              <text x="24" y="24" textAnchor="middle" dominantBaseline="central">
+                RV
+              </text>
+            </svg>
+            <span className="s-brand-name">Utility</span>
           </Link>
-
-          <nav className="s-links" aria-label="Primary">
-            {navItems.map((item) => {
-              const isActive =
-                item.to === "/"
-                  ? currentPath === "/"
-                  : currentPath.startsWith(item.to);
-
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={(event) => handleProtectedNavigation(item, event)}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
 
           <div className="s-tools">
             {stars !== null && (
@@ -266,11 +228,10 @@ function Navigation({
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
                   className="hidden md:inline-flex"
                 >
                   Utility
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
@@ -295,12 +256,12 @@ function Navigation({
             >
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
-                  className="md:hidden"
+                  className="md:hidden [&_svg]:size-6"
                   aria-label="Open mobile utilities"
                 >
-                  <Compass className="h-5 w-5" />
+                  <Compass />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -387,25 +348,20 @@ function Navigation({
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={(event) => {
-                toggleTheme(event.currentTarget);
-              }}
+            <ThemePicker seed={seed} setSeed={setSeed} scheme={theme} />
+
+            <M3eIconButton
+              onClick={(event) => toggleTheme(event.currentTarget)}
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
+              <M3eIcon
+                variant="rounded"
+                name={theme === "dark" ? "light_mode" : "dark_mode"}
+              />
+            </M3eIconButton>
 
-            <Button
-              variant="outline"
-              size="icon"
-              className="overflow-hidden rounded-full"
+            <M3eIconButton
+              variant="tonal"
               onClick={() => setShowAuthCard(!showAuthCard)}
               aria-label={
                 isAuthenticated
@@ -417,14 +373,14 @@ function Navigation({
                 <img
                   src={user.picture}
                   alt={user?.name || "User profile"}
-                  className="h-full w-full object-cover"
+                  className="h-8 w-8 rounded-full object-cover"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <UserRound className="h-5 w-5" />
+                <M3eIcon variant="rounded" name="account_circle" />
               )}
-            </Button>
+            </M3eIconButton>
           </div>
         </div>
       </header>

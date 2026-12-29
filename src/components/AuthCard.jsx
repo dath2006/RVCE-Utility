@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
-import { X } from "lucide-react";
+import { X } from "@/lib/icons";
 import { Button } from "./ui/button";
 import {
   Card,

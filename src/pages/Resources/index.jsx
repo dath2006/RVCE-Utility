@@ -17,7 +17,7 @@ import WaveLoader from "../../components/Loading";
 import axios from "axios";
 import { useOverlay } from "../../contexts/NavigationContext";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Clock3, FileText, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Clock3, FileText, SlidersHorizontal } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import { readSelection, resolveLinks, subjectsFor } from "@/lib/courses";
 
@@ -68,7 +68,6 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
   const lastScrollTopRef = useRef(0);
 
   useOverlay("filterDialog", showFilterDialog);
-  useOverlay("recentPopup", showRecentPopup);
 
   const handleShowFolders = useCallback(() => {
     if (!jsonData || jsonData.length === 0) {
@@ -150,28 +149,24 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
       return;
     }
 
+    // Collapsing shortens the page, so the two thresholds are far apart: otherwise
+    // the header's own height change re-triggers it and it jiggles.
     const handleScroll = () => {
-      const scrollTop = scrollContainer.scrollTop;
-      const delta = scrollTop - lastScrollTopRef.current;
+      const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+      const goingDown = scrollTop > lastScrollTopRef.current;
+      lastScrollTopRef.current = scrollTop;
 
-      if (scrollTop <= 8) {
+      if (scrollTop <= 4) {
         setIsHeaderCollapsed(false);
         setIsHeaderManuallyExpanded(false);
-        lastScrollTopRef.current = scrollTop;
-        return;
-      }
-
-      // Collapse only on deliberate downward scroll past threshold.
-      if (delta > 1 && scrollTop > 40 && !isHeaderManuallyExpanded) {
+      } else if (
+        goingDown &&
+        scrollTop > 80 &&
+        scrollHeight - clientHeight > 160 &&
+        !isHeaderManuallyExpanded
+      ) {
         setIsHeaderCollapsed(true);
       }
-
-      // Re-open automatically only when user reaches near the top.
-      if (delta < -1 && scrollTop < 18 && isHeaderCollapsed) {
-        setIsHeaderCollapsed(false);
-      }
-
-      lastScrollTopRef.current = scrollTop;
     };
 
     scrollContainer.addEventListener("scroll", handleScroll, {
@@ -260,14 +255,14 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
     <motion.div className="flex min-h-[400px] items-center justify-center">
       <WaveLoader
         size="7em"
-        primaryColor="hsl(var(--primary))"
-        secondaryColor="hsl(var(--sage))"
+        primaryColor="var(--primary)"
+        secondaryColor="var(--sage)"
       />
     </motion.div>
   ) : (
     <WindowProvider>
       {focusStep && (
-        <div className="pointer-events-none fixed inset-0 z-30 bg-foreground/30 backdrop-blur-[1px]" />
+        <div className="pointer-events-none fixed inset-0 z-30 bg-black/[0.32] backdrop-blur-[1px]" />
       )}
 
       <div
@@ -331,9 +326,9 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   variant="outline"
                   size="icon"
                   className={cn(
-                    "h-10 w-10 rounded-lg",
+                    "h-12 w-12 rounded-[24px]",
                     focusStep === "recent" &&
-                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_hsl(var(--ring)/0.25)]",
+                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}
                   onClick={() => {
                     setShowRecentPopup((prev) => !prev);
@@ -375,7 +370,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                 )}
 
                 {showRecentPopup && (
-                  <div className="absolute right-0 top-12 z-50 w-[min(92vw,360px)] rounded-xl border border-border/70 bg-popover p-2 text-popover-foreground shadow-xl">
+                  <div className="absolute left-0 top-14 z-50 w-[min(92vw,360px)] rounded-xl border border-border/70 bg-popover p-2 text-popover-foreground shadow-xl">
                     <div className="mb-2 flex items-center justify-between px-2 pt-1">
                       <p className="text-sm font-semibold">Recently Viewed</p>
                       <button
@@ -427,9 +422,9 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   variant="outline"
                   size="icon"
                   className={cn(
-                    "h-10 w-10 rounded-lg",
+                    "h-12 w-12 rounded-[24px]",
                     focusStep === "filters" &&
-                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_hsl(var(--ring)/0.25)]",
+                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}
                   onClick={() => {
                     setShowFilterDialog(true);

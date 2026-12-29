@@ -3,14 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpenCheck,
-  CircleHelp,
-  GraduationCap,
-  Layers3,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, CircleHelp, GraduationCap, Layers3 } from "@/lib/icons";
 
 import WaveLoader from "./Loading";
 import FileViewer from "./FileViewer";
@@ -276,8 +269,8 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
       <div className="fixed inset-0 z-[110] flex items-center justify-center bg-background/85 backdrop-blur-sm">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );

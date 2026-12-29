@@ -3,18 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 import { toast } from "sonner";
-import {
-  CalendarDays,
-  Check,
-  Clock3,
-  Eye,
-  Filter,
-  FolderOpen,
-  Plus,
-  Search,
-  Upload,
-  X,
-} from "lucide-react";
+import { CalendarDays, Check, Clock3, Eye, Filter, FolderOpen, Plus, Search, Upload, X } from "@/lib/icons";
 
 import FilterRequests from "./FilterRequests";
 import AddRequest from "./AddRequest";
@@ -388,7 +377,7 @@ const Requests = () => {
   }
 
   return (
-    <div className="w-full p-4 sm:p-5">
+    <div className="w-full p-3">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="s-h2">Resource Requests</h2>
@@ -398,7 +387,7 @@ const Requests = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" ref={filterRef}>
+        <div className="flex shrink-0 items-center gap-2" ref={filterRef}>
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
@@ -451,7 +440,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Visible Requests
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {filteredRequests.length}
           </p>
         </div>
@@ -459,7 +448,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Open Requests
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {openRequestsCount}
           </p>
         </div>
@@ -467,7 +456,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Pending Items
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {pendingItemsCount}
           </p>
         </div>
@@ -524,7 +513,7 @@ const Requests = () => {
           {error}
         </div>
       ) : filteredRequests.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
+        <div className="flex flex-col items-center justify-center py-8 text-center">
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-md border border-dashed border-border/80 bg-muted/35">
             <FolderOpen className="h-7 w-7 text-muted-foreground" />
           </div>
@@ -682,7 +671,7 @@ const Requests = () => {
         {activeUpload !== null && selectedRequest && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -813,7 +802,7 @@ const Requests = () => {
         {showCancelConfirm && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[90] flex items-center justify-center bg-foreground/40 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-[90] flex items-center justify-center bg-black/[0.32] p-4 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -843,7 +832,7 @@ const Requests = () => {
                     <button
                       type="button"
                       onClick={confirmCancel}
-                      className="flex-1 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-rose-700"
+                      className="flex-1 rounded-lg bg-destructive px-4 py-2.5 text-sm font-medium text-destructive-foreground transition hover:bg-destructive/90"
                     >
                       Cancel upload
                     </button>

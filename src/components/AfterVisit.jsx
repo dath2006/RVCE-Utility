@@ -1,16 +1,11 @@
 /* eslint-disable react/prop-types */
 
+import EceNotice from "./EceNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-import {
-  ArrowRight,
-  BookOpenText,
-  FolderOpen,
-  ExternalLink,
-  Users,
-} from "lucide-react";
+import { ArrowRight, BookOpenText, FolderOpen, ExternalLink, Users } from "@/lib/icons";
 
 import SelectionPopup from "./SelectionPopup";
 import { Button } from "@/components/ui/button";
@@ -200,6 +195,7 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
               Attendance
             </button>
           </div>
+          <EceNotice />
         </div>
 
         <div className="s-panel grain">
