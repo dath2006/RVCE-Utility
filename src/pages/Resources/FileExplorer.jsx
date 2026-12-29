@@ -17,9 +17,16 @@ const MAX_RECENT_FILES = 10;
 const leaving = {
   exit: (dir) => ({ opacity: 0, x: -40 * dir, transition: { duration: 0.14, ease: [0.3, 0, 1, 1] } }),
 };
-const arrive = (index) => {
-  const delay = 0.04 + Math.min(index, 7) * 0.035;
-  return { type: "spring", stiffness: 380, damping: 24, delay, opacity: { duration: 0.18, delay } };
+// Touch devices answer the tap at once: no leaving grid, no wait, cards already half visible.
+const arrive = (index, touch) => {
+  const delay = touch ? Math.min(index, 5) * 0.02 : 0.04 + Math.min(index, 7) * 0.035;
+  return {
+    type: "spring",
+    stiffness: touch ? 520 : 380,
+    damping: touch ? 30 : 24,
+    delay,
+    opacity: { duration: touch ? 0.1 : 0.18, delay },
+  };
 };
 
 const FileExplorer = ({
@@ -225,16 +232,20 @@ const FileExplorer = ({
               key={currentPath.join("/")}
               custom={dir}
               variants={leaving}
-              exit="exit"
+              exit={isMobile ? undefined : "exit"}
               className="grid grid-cols-1 gap-2 pb-[7.5rem] sm:grid-cols-2 sm:gap-3 sm:pb-[6.5rem] lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] lg:gap-4 lg:pb-[5.5rem]"
             >
               {currentFolder.map((item, index) => (
                 <motion.div
                   key={item.id}
                   className="grid"
-                  initial={{ opacity: 0, x: 48 * dir, y: 12, scale: 0.92 }}
+                  initial={
+                    isMobile
+                      ? { opacity: 0.5, x: 24 * dir, scale: 0.97 }
+                      : { opacity: 0, x: 48 * dir, y: 12, scale: 0.92 }
+                  }
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  transition={arrive(index)}
+                  transition={arrive(index, isMobile)}
                 >
                   <FileCard
                     item={item}
