@@ -28,7 +28,6 @@ function FirstVisit() {
 
   return (
     <section className="s-wrap">
-      <EceNotice />
       <div className="s-hero" style={{ minHeight: "calc(100dvh - 11rem)" }}>
         <div className="s-stack">
           <h1 className="s-display">Set up your RVCE resources once.</h1>
@@ -51,6 +50,7 @@ function FirstVisit() {
               Explore community updates
             </button>
           </div>
+          <EceNotice />
         </div>
 
         <div className="s-panel s-panel--flush grain">

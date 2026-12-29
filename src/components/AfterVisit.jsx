@@ -170,7 +170,6 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
 
   return (
     <div className="s-wrap">
-      <EceNotice />
       <section className="s-hero">
         <div className="s-stack">
           <h1 className="s-display">{heroCopy}</h1>
@@ -196,6 +195,7 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
               Attendance
             </button>
           </div>
+          <EceNotice />
         </div>
 
         <div className="s-panel grain">

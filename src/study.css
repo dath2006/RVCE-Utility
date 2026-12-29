@@ -442,10 +442,7 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
 @media (max-width: 599px) { .app-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem); } }
 
 /* Home: pointer to the ECE-only site */
-.ece-notice { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding: 0.875rem 1.25rem 0.875rem 0.875rem; border-radius: 20px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); text-decoration: none; }
-.ece-notice > :nth-child(2) { display: grid; margin-right: auto; font-size: 0.875rem; line-height: 1.45; }
-.ece-notice strong { font-size: 1rem; font-weight: 600; }
-.ece-notice-icon { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); }
+.ece-notice { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem; border-radius: 9999px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); font-size: 0.8125rem; font-weight: 500; text-decoration: none; }
 .ece-notice:hover { background: color-mix(in srgb, var(--md-sys-color-on-tertiary-container) 8%, var(--md-sys-color-tertiary-container)); }
 .ece-notice:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 
