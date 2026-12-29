@@ -61,7 +61,7 @@ function BottomBar({ setShowAuthCard, showAuthCard }) {
 
   const Container = isWide ? M3eNavRail : M3eNavBar;
 
-  return createPortal(
+  const nav = (
     <nav aria-label="Primary" className={isWide ? "app-rail" : "app-bar-bottom"}>
       <Container>
         {navItems.map((item) => (
@@ -79,9 +79,11 @@ function BottomBar({ setShowAuthCard, showAuthCard }) {
           </M3eNavItem>
         ))}
       </Container>
-    </nav>,
-    document.body,
+    </nav>
   );
+
+  // The rail stays in the app tree so windows and dialogs layer above it.
+  return isWide ? nav : createPortal(nav, document.body);
 }
 
 export default BottomBar;

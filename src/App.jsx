@@ -96,6 +96,13 @@ function AppContent() {
     m3.color = seed;
     m3.scheme = theme;
     localStorage.setItem("seed", seed);
+    // Android tints the browser and PWA status bar with this
+    m3.updateComplete.then(() => {
+      document.querySelector("meta[name=theme-color]").content =
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--md-sys-color-surface",
+        );
+    });
   }, [seed, theme]);
 
   const toggleTheme = (triggerElement) => {
