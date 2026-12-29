@@ -143,7 +143,7 @@ function Navigation({
   return (
     <>
       {shouldShowStarPrompt && (
-        <div className="pointer-events-none fixed inset-0 z-[80] hidden bg-foreground/30 backdrop-blur-[1px] sm:block" />
+        <div className="pointer-events-none fixed inset-0 z-[80] hidden bg-black/[0.32] backdrop-blur-[1px] sm:block" />
       )}
 
       <header ref={headerRef} className="s-nav">

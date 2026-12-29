@@ -121,7 +121,7 @@ const FilterRequests = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[94] bg-foreground/40 backdrop-blur-[1px] sm:hidden"
+        className="fixed inset-0 z-[94] bg-black/[0.32] backdrop-blur-[1px] sm:hidden"
         onClick={onClose}
       />
 

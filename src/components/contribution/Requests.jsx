@@ -671,7 +671,7 @@ const Requests = () => {
         {activeUpload !== null && selectedRequest && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -802,7 +802,7 @@ const Requests = () => {
         {showCancelConfirm && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[90] flex items-center justify-center bg-foreground/40 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-[90] flex items-center justify-center bg-black/[0.32] p-4 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

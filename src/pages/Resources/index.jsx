@@ -267,7 +267,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
   ) : (
     <WindowProvider>
       {focusStep && (
-        <div className="pointer-events-none fixed inset-0 z-30 bg-foreground/30 backdrop-blur-[1px]" />
+        <div className="pointer-events-none fixed inset-0 z-30 bg-black/[0.32] backdrop-blur-[1px]" />
       )}
 
       <div
@@ -331,7 +331,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   variant="outline"
                   size="icon"
                   className={cn(
-                    "h-10 w-10 rounded-lg",
+                    "h-12 w-12 rounded-[24px]",
                     focusStep === "recent" &&
                       "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}
@@ -427,7 +427,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   variant="outline"
                   size="icon"
                   className={cn(
-                    "h-10 w-10 rounded-lg",
+                    "h-12 w-12 rounded-[24px]",
                     focusStep === "filters" &&
                       "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}

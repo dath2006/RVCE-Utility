@@ -814,7 +814,7 @@ const ViewRequests = () => {
         {deleteRequestId && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -864,7 +864,7 @@ const ViewRequests = () => {
         {showPreviewModal && previewFile && previewAction && (
           <ContributionModalPortal>
             <motion.div
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/40 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/[0.32] p-2 backdrop-blur-sm sm:items-center sm:p-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

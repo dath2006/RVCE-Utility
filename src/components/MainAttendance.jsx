@@ -521,7 +521,7 @@ const MainAttendance = ({ setActiveComponent }) => {
     <AttendanceModalPortal>
       <motion.div
         className={cn(
-          "fixed inset-0 z-[140] flex bg-foreground/40 backdrop-blur-[2px]",
+          "fixed inset-0 z-[140] flex bg-black/[0.32] backdrop-blur-[2px]",
           mobile
             ? "items-end justify-stretch"
             : "items-center justify-center p-3 sm:p-4",
