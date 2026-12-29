@@ -119,7 +119,7 @@ const FileCard = ({
 
   return (
     <motion.div
-      whileTap={{ scale: 0.985 }}
+      whileTap={{ scale: 0.96 }}
       onClick={handleClick}
       onMouseEnter={
         !isMobile ? () => !isFolder && setActiveCardId(item.id) : undefined
