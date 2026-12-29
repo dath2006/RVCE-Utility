@@ -451,7 +451,9 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
   html { font-size: 87.5%; }
   /* iOS zooms the page when a focused field is under 16px */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { font-size: 16px; }
-  .app-bar-bottom m3e-nav-bar { --m3e-nav-bar-height: 4rem; }
+  /* nav items are a fixed 56px block plus margins, so trim the margins: 68px bar -> 56px */
+  .app-bar-bottom m3e-nav-bar { --m3e-nav-bar-height: 56px; }
+  .app-bar-bottom m3e-nav-item { margin-block: -2px -10px; --m3e-nav-item-spacing: 0px; }
   .s-wrap, .s-compact.s-wrap { padding-top: 5.5rem; }
   .s-section { margin-top: 3rem; }
   .s-hero { gap: 2rem; }
