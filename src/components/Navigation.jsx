@@ -373,7 +373,7 @@ function Navigation({
                 <img
                   src={user.picture}
                   alt={user?.name || "User profile"}
-                  className="h-full w-full rounded-full object-cover"
+                  className="h-8 w-8 rounded-full object-cover"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
