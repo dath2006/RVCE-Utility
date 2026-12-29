@@ -198,8 +198,8 @@ const Contributors = ({
       <div className="flex min-h-[60vh] items-center justify-center">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );

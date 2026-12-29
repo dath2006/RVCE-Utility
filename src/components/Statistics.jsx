@@ -157,8 +157,8 @@ const Statistics = () => {
       <div className="flex min-h-[350px] items-center justify-center">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );

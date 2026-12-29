@@ -276,8 +276,8 @@ function SelectionPopup({ filters, onClose, onSubmit }) {
       <div className="fixed inset-0 z-[110] flex items-center justify-center bg-background/85 backdrop-blur-sm">
         <WaveLoader
           size="7em"
-          primaryColor="hsl(var(--primary))"
-          secondaryColor="hsl(var(--sage))"
+          primaryColor="var(--primary)"
+          secondaryColor="var(--sage)"
         />
       </div>
     );

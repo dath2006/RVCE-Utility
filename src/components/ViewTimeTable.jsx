@@ -20,15 +20,15 @@ const Shell = styled.div`
   max-width: 100%;
   min-width: 0;
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--border));
+  border: 1px solid var(--border);
   background: transparent;
   overflow: visible;
 `;
 
 const Header = styled.div`
-  border-bottom: 1px solid hsl(var(--border));
+  border-bottom: 1px solid var(--border);
   padding: 0.9rem 1rem;
-  background: hsl(var(--secondary) / 0.6);
+  background: color-mix(in srgb, var(--secondary) 60%, transparent);
 
   @media (max-width: 768px) {
     padding: 0.8rem;
@@ -48,7 +48,7 @@ const HeaderTitle = styled.h2`
 const HeaderSub = styled.p`
   margin: 0.35rem 0 0;
   font-size: 0.78rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
 `;
 
 const ScrollHint = styled.div`
@@ -57,7 +57,7 @@ const ScrollHint = styled.div`
   align-items: center;
   gap: 0.35rem;
   font-size: 0.72rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
 
   @media (max-width: 1024px) {
     display: inline-flex;
@@ -84,20 +84,20 @@ const ScrollViewport = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted-foreground) / 0.5);
+    background: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
     border-radius: 4px;
   }
 `;
 
 const TimetableContainer = styled.div`
   border-radius: var(--radius);
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   display: block;
   width: 860px;
   min-width: 860px;
   max-width: none;
   background: ${(props) => props.theme.background};
-  border: 1px solid hsl(var(--border));
+  border: 1px solid var(--border);
   overflow: visible;
   position: relative;
 
@@ -111,7 +111,7 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: 120px repeat(5, minmax(145px, 1fr));
   gap: 1px;
-  background: hsl(var(--border));
+  background: var(--border);
   width: 100%;
 
   @media (max-width: 1024px) {
@@ -120,8 +120,8 @@ const Grid = styled.div`
 `;
 
 const HeaderCell = styled.div`
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background: var(--primary);
+  color: var(--primary-foreground);
   padding: 0.8rem;
   font-weight: 600;
   font-size: 0.82rem;
@@ -134,7 +134,7 @@ const HeaderCell = styled.div`
   &:first-child {
     left: 0;
     z-index: 10;
-    box-shadow: 2px 0 10px hsl(var(--foreground) / 0.2);
+    box-shadow: 2px 0 10px color-mix(in srgb, var(--foreground) 20%, transparent);
   }
 `;
 
@@ -151,7 +151,7 @@ const TimeCell = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 2px 0 10px hsl(var(--foreground) / 0.1);
+  box-shadow: 2px 0 10px color-mix(in srgb, var(--foreground) 10%, transparent);
 `;
 
 const EmptyCell = styled.div`
@@ -167,18 +167,18 @@ const EmptyCell = styled.div`
 const StyledEventCard = styled(motion.div)`
   background: ${({ $type }) =>
     $type === "theory"
-      ? "hsl(var(--secondary) / 0.8)"
+      ? "color-mix(in srgb, var(--secondary) 80%, transparent)"
       : $type === "lab"
-        ? "hsl(var(--sage) / 0.4)"
-        : "hsl(var(--sand) / 0.7)"};
+        ? "color-mix(in srgb, var(--sage) 40%, transparent)"
+        : "color-mix(in srgb, var(--sand) 70%, transparent)"};
   border-radius: calc(var(--radius) - 2px);
   padding: 0.62rem;
   grid-row: span ${({ $duration }) => $duration};
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid hsl(var(--border));
-  box-shadow: 0 3px 12px hsl(var(--foreground) / 0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--foreground) 8%, transparent);
   overflow: hidden;
 
   @media (max-width: 1024px) {
@@ -195,8 +195,8 @@ const LoadingSpinner = styled.div`
   .spinner {
     width: 50px;
     height: 50px;
-    border: 5px solid hsl(var(--border));
-    border-top: 5px solid hsl(var(--primary));
+    border: 5px solid var(--border);
+    border-top: 5px solid var(--primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }
@@ -380,7 +380,7 @@ const EventCard = ({ event, course }) => {
             <span className="line-clamp-1">{course.instructor}</span>
           </div>
           {course.type === "lab" && (
-            <div className="flex items-center gap-1 text-xs text-[hsl(var(--ok))]">
+            <div className="flex items-center gap-1 text-xs text-[var(--ok)]">
               <GraduationCap size={12} />
               <span>Lab Session</span>
             </div>

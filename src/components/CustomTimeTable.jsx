@@ -761,14 +761,14 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
                         <IconButton
                           size="small"
                           onClick={() => openCourseModal(index)}
-                          style={{ color: "hsl(var(--primary))" }}
+                          style={{ color: "var(--primary)" }}
                         >
                           <Edit fontSize="small" />
                         </IconButton>
                         <IconButton
                           size="small"
                           onClick={() => deleteCourse(index)}
-                          style={{ color: "hsl(var(--destructive))" }}
+                          style={{ color: "var(--destructive)" }}
                         >
                           <Delete fontSize="small" />
                         </IconButton>
@@ -846,7 +846,7 @@ const TimetableCreator = ({ setActiveComponent, setHasTimeTable }) => {
             )}
 
             {/* Scrollable timetable grid */}
-            <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain pb-2 touch-pan-x [scrollbar-color:hsl(var(--muted-foreground)/0.4)_transparent] [scrollbar-width:thin]">
+            <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain pb-2 touch-pan-x [scrollbar-color:color-mix(in_srgb,var(--muted-foreground)_40%,transparent)_transparent] [scrollbar-width:thin]">
               <div
                 className="grid w-max min-w-[640px] gap-0.5 rounded-lg bg-border p-0.5"
                 style={{

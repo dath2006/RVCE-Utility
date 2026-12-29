@@ -36,7 +36,7 @@ const HelpCard = styled(motion.div)`
   max-height: 85vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 10px 30px ${({ theme }) => theme.shadow}22;
+  box-shadow: 0 10px 30px color-mix(in srgb, ${({ theme }) => theme.shadow} 13%, transparent);
   border: 1.5px solid ${({ theme }) => theme.border};
   backdrop-filter: blur(12px);
 
@@ -231,7 +231,7 @@ const Content = styled.div`
     padding-left: 1rem;
     margin-left: 0;
     font-style: italic;
-    color: ${(props) => props.theme.text}cc;
+    color: color-mix(in srgb, ${(props) => props.theme.text} 80%, transparent);
 
     @media (max-width: 480px) {
       padding-left: 0.75rem;
@@ -269,7 +269,7 @@ const Title = styled.h2`
   }
 `;
 const Subtitle = styled.div`
-  color: ${({ theme }) => theme.text}bb;
+  color: color-mix(in srgb, ${({ theme }) => theme.text} 73%, transparent);
   font-size: 1.02rem;
   margin-bottom: 0.7rem;
 
@@ -287,7 +287,7 @@ const ThemedButton = styled(Button)`
     color: #fff;
     font-weight: 600;
     border-radius: 8px;
-    box-shadow: 0 2px 8px ${({ theme }) => theme.primary}33;
+    box-shadow: 0 2px 8px color-mix(in srgb, ${({ theme }) => theme.primary} 20%, transparent);
     margin-top: 0.7rem;
     transition: background 0.2s, color 0.2s;
     &:hover {

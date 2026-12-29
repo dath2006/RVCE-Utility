@@ -296,8 +296,8 @@ const AttendanceContent = ({ setDisableWorkSpace }) => {
         <div className="s-surface flex min-h-[360px] items-center justify-center rounded-lg p-6">
           <WaveLoader
             size="7em"
-            primaryColor="hsl(var(--primary))"
-            secondaryColor="hsl(var(--sage))"
+            primaryColor="var(--primary)"
+            secondaryColor="var(--sage)"
           />
         </div>
       );

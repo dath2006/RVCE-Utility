@@ -1016,8 +1016,8 @@ const MainAttendance = ({ setActiveComponent }) => {
         <div className="s-surface flex min-h-[420px] items-center justify-center rounded-lg">
           <WaveLoader
             size="7em"
-            primaryColor="hsl(var(--primary))"
-            secondaryColor="hsl(var(--sage))"
+            primaryColor="var(--primary)"
+            secondaryColor="var(--sage)"
           />
         </div>
       ) : semEnd ? (

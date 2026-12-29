@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import "./study.css";
+import "@m3e/web/theme";
+import { MotionConfig } from "framer-motion";
 import App from "./App.jsx";
 import { Auth0Provider } from "@auth0/auth0-react";
 
@@ -77,7 +79,13 @@ createRoot(document.getElementById("root")).render(
         scope: "openid profile email offline_access",
       }}
     >
-      <App />
+      {/* M3 Expressive default spatial spring (damping ratio 0.8, stiffness 380) */}
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ type: "spring", stiffness: 380, damping: 31 }}
+      >
+        <App />
+      </MotionConfig>
     </Auth0Provider>
   </StrictMode>,
 );

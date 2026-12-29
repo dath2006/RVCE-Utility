@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
-import { lightTheme, darkTheme } from "./styles/theme";
+import { theme as styledTheme } from "./styles/theme";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
 import Resources from "./pages/Resources/index";
@@ -196,6 +196,10 @@ function AppContent() {
         ? "dark"
         : "light"),
   );
+  // Dynamic colour: every M3 role is generated from this one seed.
+  const [seed, setSeed] = useState(
+    () => localStorage.getItem("seed") || "#292f61",
+  );
   const { isAuthenticated, isLoading, user } = useAuth0();
   const [showWorkspace, setShowWorkspace] = useState(false);
   const [showTodoMenu, setShowTodoMenu] = useState(false);
@@ -216,6 +220,13 @@ function AppContent() {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, []);
 
+  useLayoutEffect(() => {
+    const m3 = document.querySelector("m3e-theme");
+    m3.color = seed;
+    m3.scheme = theme;
+    localStorage.setItem("seed", seed);
+  }, [seed, theme]);
+
   const toggleTheme = (triggerElement) => {
     setThemeTransitionOrigin(triggerElement);
 
@@ -227,6 +238,9 @@ function AppContent() {
       document.documentElement.classList.toggle("dark", newTheme === "dark");
       localStorage.setItem("theme", newTheme);
       setTheme(newTheme);
+      const m3 = document.querySelector("m3e-theme");
+      m3.scheme = newTheme;
+      return m3.updateComplete; // view transition waits for the new tokens
     };
 
     const reduceMotion = window.matchMedia(
@@ -238,9 +252,7 @@ function AppContent() {
       return;
     }
 
-    document.startViewTransition(() => {
-      applyThemeToggle();
-    });
+    document.startViewTransition(applyThemeToggle);
   };
 
   const handleWorkspaceClose = () => {
@@ -248,7 +260,7 @@ function AppContent() {
   };
 
   return (
-    <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
+    <ThemeProvider theme={styledTheme}>
       {/* <CustomCursor /> */}
       <Helmet>
         <link rel="canonical" href={window.location.href} />

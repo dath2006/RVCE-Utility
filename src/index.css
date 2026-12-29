@@ -182,7 +182,7 @@ body {
   width: 100%;
   border: 0;
   background: transparent;
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   font-size: 0.95rem;
 }
 
@@ -195,23 +195,23 @@ body {
 .shadcn-calendar .react-calendar__navigation button {
   min-width: 2.25rem;
   border-radius: 0.5rem;
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   transition: background-color 0.2s ease;
 }
 
 .shadcn-calendar .react-calendar__navigation button:hover {
-  background: hsl(var(--accent));
+  background: var(--accent);
 }
 
 .shadcn-calendar .react-calendar__navigation button:disabled {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   cursor: not-allowed;
 }
 
 .shadcn-calendar .react-calendar__month-view__weekdays {
   text-transform: uppercase;
   font-size: 0.7rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   font-weight: 600;
   text-align: center;
 }
@@ -231,27 +231,27 @@ body {
 }
 
 .shadcn-calendar .react-calendar__tile:hover {
-  background: hsl(var(--accent));
+  background: var(--accent);
 }
 
 .shadcn-calendar .react-calendar__month-view__days__day--neighboringMonth {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   opacity: 0.6;
 }
 
 .shadcn-calendar .react-calendar__tile--now {
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
+  background: var(--secondary);
+  color: var(--secondary-foreground);
   font-weight: 600;
 }
 
 .shadcn-calendar .react-calendar__tile--active,
 .shadcn-calendar .react-calendar__tile--hasActive {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .shadcn-calendar .react-calendar__tile--active:hover,
 .shadcn-calendar .react-calendar__tile--hasActive:hover {
-  background: hsl(var(--primary));
+  background: var(--primary);
 }

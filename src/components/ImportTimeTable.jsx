@@ -982,7 +982,7 @@ const ImportTimeTable = ({
                   </div>
                 </div>
 
-                <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/70 bg-background/40 pb-2 touch-pan-x [scrollbar-color:hsl(var(--muted-foreground)/0.4)_transparent] [scrollbar-width:thin]">
+                <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/70 bg-background/40 pb-2 touch-pan-x [scrollbar-color:color-mix(in_srgb,var(--muted-foreground)_40%,transparent)_transparent] [scrollbar-width:thin]">
                   <div
                     className="grid w-max min-w-[640px] gap-0.5 rounded-lg bg-border p-0.5"
                     style={{
@@ -993,7 +993,7 @@ const ImportTimeTable = ({
                     {previewDays.map((day) => (
                       <div
                         key={day}
-                        className="sticky top-0 z-30 flex min-h-[46px] items-center justify-center rounded-lg bg-background px-2 py-2 text-center text-xs font-semibold shadow-[0_1px_0_0_hsl(var(--border))] sm:text-sm"
+                        className="sticky top-0 z-30 flex min-h-[46px] items-center justify-center rounded-lg bg-background px-2 py-2 text-center text-xs font-semibold shadow-[0_1px_0_0_var(--border)] sm:text-sm"
                       >
                         {day}
                       </div>
@@ -1013,7 +1013,7 @@ const ImportTimeTable = ({
                         >
                           <div
                             key={`slot-${slot.slotId}`}
-                            className="sticky left-0 z-20 flex min-h-[54px] items-center justify-center rounded-lg border-r border-border/50 bg-background px-2 py-2 text-center text-[11px] leading-tight text-foreground shadow-[1px_0_0_0_hsl(var(--border))] sm:text-xs"
+                            className="sticky left-0 z-20 flex min-h-[54px] items-center justify-center rounded-lg border-r border-border/50 bg-background px-2 py-2 text-center text-[11px] leading-tight text-foreground shadow-[1px_0_0_0_var(--border)] sm:text-xs"
                           >
                             {slot.display}
                           </div>

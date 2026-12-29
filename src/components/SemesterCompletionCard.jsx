@@ -16,10 +16,10 @@ export default function SemesterCompletionCard({
   setActiveComponent,
 }) {
   const getAttendanceColor = (percentage) => {
-    if (percentage >= 90) return "hsl(var(--ok))";
-    if (percentage >= 75) return "hsl(var(--info))";
-    if (percentage >= 60) return "hsl(var(--warn))";
-    return "hsl(var(--bad))";
+    if (percentage >= 90) return "var(--ok)";
+    if (percentage >= 75) return "var(--info)";
+    if (percentage >= 60) return "var(--warn)";
+    return "var(--bad)";
   };
 
   return (

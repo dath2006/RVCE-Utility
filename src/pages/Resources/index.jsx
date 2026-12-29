@@ -260,8 +260,8 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
     <motion.div className="flex min-h-[400px] items-center justify-center">
       <WaveLoader
         size="7em"
-        primaryColor="hsl(var(--primary))"
-        secondaryColor="hsl(var(--sage))"
+        primaryColor="var(--primary)"
+        secondaryColor="var(--sage)"
       />
     </motion.div>
   ) : (
@@ -333,7 +333,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   className={cn(
                     "h-10 w-10 rounded-lg",
                     focusStep === "recent" &&
-                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_hsl(var(--ring)/0.25)]",
+                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}
                   onClick={() => {
                     setShowRecentPopup((prev) => !prev);
@@ -429,7 +429,7 @@ const Resources = ({ screenSize, setDisableWorkSpace }) => {
                   className={cn(
                     "h-10 w-10 rounded-lg",
                     focusStep === "filters" &&
-                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_hsl(var(--ring)/0.25)]",
+                      "relative z-50 ring-2 ring-primary/90 ring-offset-2 ring-offset-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--ring)_25%,transparent)]",
                   )}
                   onClick={() => {
                     setShowFilterDialog(true);
