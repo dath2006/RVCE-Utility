@@ -45,15 +45,29 @@ body {
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 1px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 3px;
+/* Scrollbar: themed pill thumb that thickens on hover. Mouse devices only, so phones keep their own.
+   Chrome ignores ::-webkit-scrollbar when the standard properties are set, hence the reset. */
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html body, html body * { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 14px; height: 14px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      min-width: 48px;
+      min-height: 48px;
+      border: 4px solid transparent;
+      border-radius: 9999px;
+      background-clip: padding-box;
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+    }
+    ::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: color-mix(in srgb, var(--md-sys-color-primary) 75%, transparent); }
+    ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--md-sys-color-primary); }
+    /* the page scrolls under the fixed top bar: start the track below it */
+    #main-scroll-container::-webkit-scrollbar-track { margin-top: 4rem; }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent) transparent; }
+  }
 }
 @layer base {
   * {

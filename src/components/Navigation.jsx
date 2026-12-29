@@ -343,7 +343,7 @@ function Navigation({
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <ThemePicker seed={seed} setSeed={setSeed} />
+            <ThemePicker seed={seed} setSeed={setSeed} scheme={theme} />
 
             <M3eIconButton
               onClick={(event) => toggleTheme(event.currentTarget)}

@@ -974,7 +974,7 @@ const ImportTimeTable = ({
                   </div>
                 </div>
 
-                <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/70 bg-background/40 pb-2 touch-pan-x [scrollbar-color:color-mix(in_srgb,var(--muted-foreground)_40%,transparent)_transparent] [scrollbar-width:thin]">
+                <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/70 bg-background/40 pb-2 touch-pan-x">
                   <div
                     className="grid w-max min-w-[640px] gap-0.5 rounded-lg bg-border p-0.5"
                     style={{
