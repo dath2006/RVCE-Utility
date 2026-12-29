@@ -429,16 +429,16 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 9999px;
+  border-radius: 1.5rem; /* half the size, never 9999px: the spring would overshoot to a square */
   cursor: pointer;
   transition: border-radius var(--md-sys-motion-spring-fast-spatial);
 }
-.seed-dot { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: 9999px; transition: border-radius var(--md-sys-motion-spring-fast-spatial); }
+.seed-dot { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: 1.25rem; transition: border-radius var(--md-sys-motion-spring-fast-spatial); }
 .seed-dot > :nth-child(1) { grid-column: span 2; background: var(--md-sys-color-primary); }
 .seed-dot > :nth-child(2) { background: var(--md-sys-color-secondary-container); }
 .seed-dot > :nth-child(3) { background: var(--md-sys-color-tertiary-container); }
 .seed-check { position: absolute; padding: 2px; border-radius: 9999px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); opacity: 0; transform: scale(0.5); transition: transform var(--md-sys-motion-spring-fast-spatial), opacity var(--md-sys-motion-spring-fast-effects); }
-.seed:hover .seed-dot { border-radius: 14px; }
+.seed:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
 .seed:has(:checked) { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--md-sys-color-primary); }
 .seed:has(:checked) .seed-dot { border-radius: 10px; }
 .seed:has(:checked) .seed-check { opacity: 1; transform: scale(1); }
@@ -516,8 +516,8 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
 .window-dock { position: fixed; z-index: 10000; inset-inline: 0; bottom: 1rem; width: fit-content; max-width: calc(100vw - 16rem); margin-inline: auto; display: flex; gap: 0.5rem; padding: 0.5rem; overflow-x: auto; scrollbar-width: none; border-radius: 9999px; background: var(--md-sys-color-surface-container-high); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15); }
 .window-chip { display: flex; flex: none; align-items: center; height: 3rem; padding-right: 0.5rem; border-radius: 9999px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .window-chip-open { display: flex; align-items: center; gap: 0.625rem; height: 100%; max-width: 15rem; padding: 0 0.5rem 0 0.375rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; }
-.window-chip-icon { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); transition: border-radius var(--md-sys-motion-spring-fast-spatial); }
-.window-chip-open:hover .window-chip-icon { border-radius: 10px; }
+.window-chip-icon { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.window-chip-open:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, transparent); }
 .window-chip-close { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; }
 .window-chip-close:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 12%, transparent); }
 .window-chip button:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; }
