@@ -832,7 +832,7 @@ const Requests = () => {
                     <button
                       type="button"
                       onClick={confirmCancel}
-                      className="flex-1 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-rose-700"
+                      className="flex-1 rounded-lg bg-destructive px-4 py-2.5 text-sm font-medium text-destructive-foreground transition hover:bg-destructive/90"
                     >
                       Cancel upload
                     </button>

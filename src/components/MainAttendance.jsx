@@ -87,7 +87,7 @@ const getAttendancePillClassName = (percentage, minAttendance) => {
     return "border-amber-500/30 bg-amber-500 text-white";
   }
 
-  return "border-rose-500/30 bg-rose-500 text-white";
+  return "border-destructive bg-destructive text-destructive-foreground";
 };
 
 const AttendanceModalPortal = ({ children }) => {

@@ -848,7 +848,7 @@ const ViewRequests = () => {
                     <button
                       type="button"
                       onClick={() => handleDeleteRequest(deleteRequestId)}
-                      className="flex-1 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-rose-700"
+                      className="flex-1 rounded-lg bg-destructive px-4 py-2.5 text-sm font-medium text-destructive-foreground transition hover:bg-destructive/90"
                     >
                       Delete
                     </button>
@@ -945,10 +945,10 @@ const ViewRequests = () => {
                         (previewAction.type === "rejected" &&
                           !rejectComment.trim())
                       }
-                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50 ${
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 ${
                         previewAction.type === "approved"
-                          ? "bg-emerald-600 hover:bg-emerald-700"
-                          : "bg-rose-600 hover:bg-rose-700"
+                          ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                          : "bg-destructive text-destructive-foreground hover:bg-destructive/90"
                       }`}
                     >
                       {isActionLoading

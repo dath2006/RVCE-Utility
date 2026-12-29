@@ -255,3 +255,6 @@ body {
 .shadcn-calendar .react-calendar__tile--hasActive:hover {
   background: var(--primary);
 }
+
+/* Native controls follow the theme */
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--md-sys-color-primary); }

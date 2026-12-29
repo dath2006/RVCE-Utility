@@ -368,14 +368,7 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
 
 /* Dark mode: legacy 500-800 text shades are too dim on dark surfaces; lift them (a dark:text-* class still wins) */
 :where(.dark) .text-emerald-500, :where(.dark) .text-emerald-600, :where(.dark) .text-emerald-700, :where(.dark) .text-emerald-800 { color: hsl(152 32% 70%); }
-:where(.dark) .text-rose-500, :where(.dark) .text-rose-600, :where(.dark) .text-rose-700, :where(.dark) .text-rose-800 { color: hsl(8 48% 70%); }
-:where(.dark) .text-red-500, :where(.dark) .text-red-600, :where(.dark) .text-red-700, :where(.dark) .text-red-800 { color: hsl(6 50% 70%); }
 :where(.dark) .text-amber-500, :where(.dark) .text-amber-600, :where(.dark) .text-amber-700, :where(.dark) .text-amber-800 { color: hsl(38 58% 70%); }
-:where(.dark) .text-sky-500, :where(.dark) .text-sky-600, :where(.dark) .text-sky-700, :where(.dark) .text-sky-800 { color: hsl(214 40% 70%); }
-:where(.dark) .text-blue-500, :where(.dark) .text-blue-600, :where(.dark) .text-blue-700, :where(.dark) .text-blue-800 { color: hsl(220 40% 70%); }
-:where(.dark) .text-violet-500, :where(.dark) .text-violet-600, :where(.dark) .text-violet-700, :where(.dark) .text-violet-800 { color: hsl(232 34% 70%); }
-:where(.dark) .text-fuchsia-500, :where(.dark) .text-fuchsia-600, :where(.dark) .text-fuchsia-700, :where(.dark) .text-fuchsia-800 { color: hsl(236 30% 70%); }
-:where(.dark) .text-slate-500, :where(.dark) .text-slate-600, :where(.dark) .text-slate-700, :where(.dark) .text-slate-800 { color: hsl(224 20% 70%); }
 
 /* Snackbar (sonner) */
 .toaster {
