@@ -446,8 +446,7 @@ button.s-row--exit { margin-top: 0.5rem; color: var(--md-sys-color-error); }
 .app-scrim--workspace { z-index: 998; }
 .app-scrim--todo { z-index: 1000; display: flex; justify-content: center; align-items: center; }
 .app-workspace { position: relative; z-index: 999; width: 90%; max-width: 1200px; margin: 2rem auto; }
-.app-todo { overflow-y: auto; padding: 2rem; border-radius: 28px; background: var(--md-sys-color-surface-container-high); }
-@media (max-width: 768px) { .app-todo { width: 95%; max-height: 80vh; margin: 1rem; padding: 1rem; } }
+.app-todo { width: min(36rem, 92vw); max-height: 85vh; overflow-y: auto; border-radius: 28px; }
 
 /* Theme switch: circular reveal from the toggle */
 @media (prefers-reduced-motion: no-preference) {
