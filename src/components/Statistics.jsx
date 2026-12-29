@@ -173,7 +173,7 @@ const Statistics = () => {
           transition={{ duration: 0.3 }}
         >
           <Card className="border-border/80 shadow-md">
-            <CardHeader className="gap-4 p-4 sm:p-5">
+            <CardHeader className="gap-3 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <CardTitle className="text-lg">
@@ -217,13 +217,13 @@ const Statistics = () => {
               )}
             </CardHeader>
 
-            <CardContent className="grid grid-cols-2 gap-2 p-4 pt-0 sm:grid-cols-4 sm:p-5 sm:pt-0">
+            <CardContent className="grid grid-cols-2 gap-2 p-4 pt-0 sm:grid-cols-4">
               <div className="rounded-lg border bg-muted/40 p-3 text-center">
                 <Check size={15} className="mx-auto" />
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Present
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.present}
                 </p>
               </div>
@@ -233,7 +233,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Absent
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.absent}
                 </p>
               </div>
@@ -243,7 +243,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Pending
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {overall.pending}
                 </p>
               </div>
@@ -253,7 +253,7 @@ const Statistics = () => {
                 <p className="mt-1 text-[0.65rem] tracking-wider text-muted-foreground">
                   Classes
                 </p>
-                <p className="mt-1 text-2xl font-extrabold leading-none">
+                <p className="mt-1 text-xl font-bold leading-none">
                   {effectiveTotalClasses}
                 </p>
               </div>

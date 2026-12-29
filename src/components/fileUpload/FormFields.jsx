@@ -97,7 +97,7 @@ const FormFields = ({ formData, subjectGroups, loading, onChange }) => {
       </div>
 
       {subjectGroups?.length !== 0 && (
-        <div className="space-y-1.5 sm:col-span-2">
+        <div className="space-y-1.5">
           <label
             htmlFor="upload-subject"
             className="text-sm font-medium text-muted-foreground"
@@ -177,11 +177,11 @@ const FormFields = ({ formData, subjectGroups, loading, onChange }) => {
         </>
       )}
 
-      <div className="space-y-1.5 sm:col-span-2">
+      <div className="space-y-1.5">
         <label className="text-sm font-medium text-muted-foreground">
           Document Type
         </label>
-        <div className="relative max-w-sm">
+        <div className="relative">
           <select
             value={formData.docType}
             onChange={(e) => onChange({ docType: e.target.value })}

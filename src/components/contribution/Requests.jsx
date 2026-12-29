@@ -377,7 +377,7 @@ const Requests = () => {
   }
 
   return (
-    <div className="w-full p-4 sm:p-5">
+    <div className="w-full p-3">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="s-h2">Resource Requests</h2>
@@ -387,7 +387,7 @@ const Requests = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" ref={filterRef}>
+        <div className="flex shrink-0 items-center gap-2" ref={filterRef}>
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
@@ -440,7 +440,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Visible Requests
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {filteredRequests.length}
           </p>
         </div>
@@ -448,7 +448,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Open Requests
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {openRequestsCount}
           </p>
         </div>
@@ -456,7 +456,7 @@ const Requests = () => {
           <p className="text-[10px] text-muted-foreground sm:text-xs sm:">
             Pending Items
           </p>
-          <p className="mt-1 text-lg font-semibold sm:text-2xl">
+          <p className="mt-1 text-lg font-semibold">
             {pendingItemsCount}
           </p>
         </div>
@@ -513,7 +513,7 @@ const Requests = () => {
           {error}
         </div>
       ) : filteredRequests.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
+        <div className="flex flex-col items-center justify-center py-8 text-center">
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-md border border-dashed border-border/80 bg-muted/35">
             <FolderOpen className="h-7 w-7 text-muted-foreground" />
           </div>

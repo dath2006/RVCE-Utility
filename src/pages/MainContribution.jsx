@@ -192,37 +192,34 @@ const MainContributionContent = ({ setDisableWorkSpace }) => {
 
   return (
     <div
-      className="mx-auto flex h-full w-full max-w-[72rem] flex-col px-3 pb-5 sm:px-6"
+      className="s-compact mx-auto flex h-full w-full max-w-[72rem] flex-col px-3 pb-4 sm:px-4"
       style={{ paddingTop: "calc(var(--app-nav-offset, 88px) + 0.35rem)" }}
     >
       <div
-        className={`grid min-h-0 flex-1 gap-3 ${isMobile ? "mt-0" : "mt-1"} lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]`}
+        className={`grid min-h-0 flex-1 gap-3 ${isMobile ? "mt-0" : "mt-1"} lg:grid-cols-[240px_minmax(0,1fr)]`}
       >
         {!isMobile && (
           <aside className="s-panel s-panel--tight grain self-start">
             <div className="s-side-head">
-              <p className="s-label">Contribution workspace</p>
-              <h1 className="s-h2" style={{ marginTop: "0.25rem" }}>
-                {activeTab.label}
-              </h1>
-              <p className="s-body" style={{ marginTop: "0.5rem", fontSize: "0.9375rem" }}>
-                {activeTab.description}
-              </p>
-
-              <div className="s-actions" style={{ marginTop: "0.75rem", gap: "0.75rem" }}>
-                {typeof userRank === "number" && (
-                  <p className="s-label">Rank #{userRank}</p>
-                )}
-
+              <div className="flex items-center justify-between gap-2">
+                <h1 className="s-h2">{activeTab.label}</h1>
                 <button
                   type="button"
-                  className="s-btn s-btn--sm s-btn--quiet"
+                  className="s-iconbtn"
                   onClick={() => setShowHelpModal(true)}
                   aria-label="Open contribution help"
                 >
                   <HelpCircle className="h-4 w-4" />
                 </button>
               </div>
+              <p className="s-body" style={{ marginTop: "0.25rem" }}>
+                {activeTab.description}
+              </p>
+              {typeof userRank === "number" && (
+                <p className="s-label" style={{ marginTop: "0.5rem" }}>
+                  Rank #{userRank}
+                </p>
+              )}
             </div>
 
             <nav>
@@ -236,16 +233,10 @@ const MainContributionContent = ({ setDisableWorkSpace }) => {
                     type="button"
                     className="s-row"
                     aria-pressed={active}
-                    style={{ paddingBlock: "1rem" }}
                     onClick={() => setActiveComponent(tab.key)}
                   >
                     <Icon className="s-icon h-5 w-5" />
-                    <span className="min-w-0">
-                      <span className="s-title block truncate">{tab.label}</span>
-                      <span className="s-body block" style={{ fontSize: "0.875rem" }}>
-                        {tab.description}
-                      </span>
-                    </span>
+                    <span className="s-title min-w-0 truncate">{tab.label}</span>
                     <span />
                   </button>
                 );

@@ -18,7 +18,7 @@ const FileDropZone = ({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay: 0.05 }}
-      className={`relative min-h-[180px] rounded-lg border-2 border-dashed p-5 text-center transition ${
+      className={`relative min-h-[128px] rounded-lg border-2 border-dashed p-4 text-center transition ${
         isDragging
           ? "border-primary/60 bg-primary/10"
           : "border-border/70 bg-muted/35 hover:border-primary/35 hover:bg-muted/55"
@@ -29,9 +29,9 @@ const FileDropZone = ({
       onDragLeave={onDragLeave}
       onClick={onFileSelect}
     >
-      <div className="flex h-full flex-col items-center justify-center gap-3">
+      <div className="flex h-full flex-col items-center justify-center gap-2">
         <div
-          className={`inline-flex h-12 w-12 items-center justify-center rounded-lg border ${
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border ${
             isDragging
               ? "border-primary/45 bg-primary/20 text-primary"
               : "border-border/70 bg-background/80 text-muted-foreground"

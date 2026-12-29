@@ -323,14 +323,14 @@ const AttendanceContent = ({ setDisableWorkSpace }) => {
   };
 
   return (
-    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden pt-[4.5rem]">
-      <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-[72rem] flex-1 gap-6 p-3 sm:p-4">
+    <div className="s-compact flex h-full w-full min-w-0 flex-col overflow-hidden pt-[4.5rem]">
+      <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-[72rem] flex-1 gap-3 p-3">
         {!isMobile && !loading && (
           <motion.aside
             initial="hidden"
             animate="visible"
             variants={shellFade}
-            className="s-panel s-panel--tight grain hidden w-72 shrink-0 self-start md:block"
+            className="s-panel s-panel--tight grain hidden w-60 shrink-0 self-start md:block"
           >
             <div className="s-side-head">
               <h2 className="s-h2">Plan. Mark. Improve.</h2>
@@ -367,7 +367,7 @@ const AttendanceContent = ({ setDisableWorkSpace }) => {
 
         <section className="s-panel s-panel--bare grain flex min-h-0 min-w-0 flex-1 flex-col">
           <div
-            className={`s-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 ${isMobile ? "pb-16" : "pb-4"}`}
+            className={`s-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 ${isMobile ? "pb-16" : "pb-4"}`}
           >
             {renderComponent()}
           </div>

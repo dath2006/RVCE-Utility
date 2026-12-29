@@ -208,7 +208,7 @@ const Contributors = ({
 
   return (
     <main
-      className="s-wrap"
+      className="s-compact s-wrap"
       style={{ paddingTop: "calc(var(--app-nav-offset, 88px) + 2rem)" }}
     >
       <header className="s-stack">

@@ -23,13 +23,10 @@ export default function SemesterCompletionCard({
   };
 
   return (
-    <Card className="mx-auto max-w-3xl overflow-hidden border-border/70 s-surface shadow-sm">
-      <CardHeader className="border-b border-border/70 bg-primary text-primary-foreground">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="rounded-md border border-primary-foreground/20 bg-primary-foreground/10 p-3 text-primary-foreground">
-            <Award className="h-6 w-6" />
-          </div>
-          <div className="space-y-2">
+    <Card className="mx-auto w-full max-w-2xl overflow-hidden border-border/70 s-surface shadow-sm">
+      <CardHeader className="border-b border-border/70 bg-primary p-4 text-primary-foreground">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <div className="space-y-1">
             <Badge
               variant="secondary"
               className="bg-primary-foreground/15 text-primary-foreground hover:bg-primary-foreground/15"
@@ -37,7 +34,7 @@ export default function SemesterCompletionCard({
               <Sparkles className="mr-1 h-3.5 w-3.5" />
               Semester Complete
             </Badge>
-            <CardTitle className="text-2xl text-primary-foreground sm:text-3xl">
+            <CardTitle className="text-xl text-primary-foreground">
               Congratulations
             </CardTitle>
             <CardDescription className="text-primary-foreground/80">
@@ -48,9 +45,9 @@ export default function SemesterCompletionCard({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-6 p-4 sm:p-6">
+      <CardContent className="space-y-3 p-4">
         {overallAttendance?.pending > 0 && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800">
             Attendance may still shift because{" "}
             <span className="font-semibold">
               {overallAttendance.pending} classes
@@ -59,12 +56,12 @@ export default function SemesterCompletionCard({
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-border bg-background p-5">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <p className="text-xs text-muted-foreground">
               Classes Attended
             </p>
-            <div className="mt-2 text-3xl font-bold text-foreground">
+            <div className="mt-1 text-2xl font-bold text-foreground">
               {overallAttendance?.present || 0}/
               {overallAttendance?.totalClasses - overallAttendance?.ignore || 0}
             </div>
@@ -73,12 +70,12 @@ export default function SemesterCompletionCard({
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-background p-5">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <p className="text-xs text-muted-foreground">
               Attendance Rate
             </p>
             <div
-              className="mt-2 text-3xl font-bold"
+              className="mt-1 text-2xl font-bold"
               style={{
                 color: getAttendanceColor(
                   overallAttendance?.attendancePercent || 0,
@@ -87,7 +84,7 @@ export default function SemesterCompletionCard({
             >
               {overallAttendance?.attendancePercent || 0}%
             </div>
-            <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-muted">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
               <div
                 className="h-full rounded-md"
                 style={{
@@ -101,7 +98,7 @@ export default function SemesterCompletionCard({
           </div>
         </div>
 
-        <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm leading-6 text-muted-foreground">
+        <div className="rounded-lg border border-border bg-muted/40 p-3 text-sm leading-6 text-muted-foreground">
           You finished the semester with{" "}
           <span className="font-semibold text-foreground">
             {overallAttendance?.present || 0} /{" "}

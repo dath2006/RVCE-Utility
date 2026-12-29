@@ -66,7 +66,7 @@ const textareaClassName =
 
 const getAttendanceCardClassName = (attendance, selected) =>
   cn(
-    "relative flex min-h-[92px] w-full flex-col rounded-lg border p-2.5 sm:p-3 text-left shadow-sm transition-[box-shadow,border-color] duration-200",
+    "relative flex min-h-[76px] w-full flex-col rounded-lg border p-2.5 sm:p-3 text-left shadow-sm transition-[box-shadow,border-color] duration-200",
     attendance === "present" &&
       "border-emerald-400/35 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100",
     attendance === "absent" &&
@@ -987,7 +987,7 @@ const MainAttendance = ({ setActiveComponent }) => {
 
   return (
     <div
-      className="flex w-full flex-col gap-6 p-1 sm:p-2"
+      className="flex w-full flex-col gap-3 p-1"
       onClick={() => {
         setShowJump(false);
         setShowCalendar(false);
@@ -1034,7 +1034,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                   </button>
 
                   <div>
-                    <p className="text-base font-semibold text-foreground sm:text-4xl sm:font-normal sm:font-display">
+                    <p className="text-base font-semibold text-foreground sm:text-xl">
                       {d.format(date, "ddd, MMM DD YYYY")}
                     </p>
                   </div>
@@ -1201,7 +1201,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                     <p className="text-xs font-medium sm:text-sm">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-lg font-semibold leading-none sm:mt-2 sm:text-2xl">
+                    <p className="mt-1 text-lg font-semibold leading-none sm:text-xl">
                       {item.value}
                     </p>
                   </div>
@@ -1333,7 +1333,7 @@ const MainAttendance = ({ setActiveComponent }) => {
                 ) : (
                   <motion.div
                     variants={staggerItem}
-                    className="col-span-full rounded-lg border border-dashed border-border/70 bg-muted/20 px-6 py-10 text-center text-sm text-muted-foreground"
+                    className="col-span-full rounded-lg border border-dashed border-border/70 bg-muted/20 px-6 py-6 text-center text-sm text-muted-foreground"
                   >
                     No classes scheduled for this day.
                   </motion.div>

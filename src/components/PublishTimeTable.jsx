@@ -346,7 +346,7 @@ const PublishTimeTable = () => {
             </p>
           </div>
         ) : alreadyPublishedCurrentTimetable ? (
-          <div className="rounded-lg border border-amber-300/60 bg-amber-100/40 p-4 text-amber-900">
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-amber-800">
             <p className="text-sm font-semibold">Already Published</p>
             <p className="mt-1 text-sm">
               Your current timetable is already published to the community.
