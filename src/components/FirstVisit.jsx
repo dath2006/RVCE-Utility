@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EceNotice from "./EceNotice";
 import { useNavigate } from "react-router-dom";
 
 import SelectionPopup from "./SelectionPopup";
@@ -27,6 +28,7 @@ function FirstVisit() {
 
   return (
     <section className="s-wrap">
+      <EceNotice />
       <div className="s-hero" style={{ minHeight: "calc(100dvh - 11rem)" }}>
         <div className="s-stack">
           <h1 className="s-display">Set up your RVCE resources once.</h1>

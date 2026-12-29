@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 
+import EceNotice from "./EceNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
@@ -169,6 +170,7 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
 
   return (
     <div className="s-wrap">
+      <EceNotice />
       <section className="s-hero">
         <div className="s-stack">
           <h1 className="s-display">{heroCopy}</h1>
