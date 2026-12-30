@@ -133,7 +133,7 @@ const PopupCard = ({ onClose, title, description, children }) => {
                     onClick={() => {
                       loginWithRedirect();
                     }}
-                    className="h-11 flex-1"
+                    className="h-11 sm:flex-1"
                   >
                     Sign In
                   </Button>
@@ -141,7 +141,7 @@ const PopupCard = ({ onClose, title, description, children }) => {
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-11 flex-1"
+                    className="h-11 sm:flex-1"
                     onClick={() =>
                       logout({
                         logoutParams: { returnTo: window.location.origin },

@@ -8,6 +8,7 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { ArrowRight, BookOpenText, FolderOpen, ExternalLink, Users } from "@/lib/icons";
 
 import SelectionPopup from "./SelectionPopup";
+import Bulletin from "./Bulletin";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -62,9 +63,6 @@ function sanitizeBulletinHtml(rawHtml) {
 
   return doc.body.innerHTML;
 }
-
-const announcementHtmlClassName =
-  "prose prose-sm max-w-none text-foreground dark:prose-invert prose-headings:mb-2 prose-headings:mt-3 prose-headings:font-semibold prose-p:my-2 prose-p:leading-7 prose-ul:my-2 prose-li:my-1 prose-a:text-sky-700 prose-a:no-underline hover:prose-a:underline prose-blockquote:rounded-xl prose-blockquote:border-l-4 prose-blockquote:border-sky-300 prose-blockquote:bg-sky-50/70 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:text-slate-700 dark:prose-blockquote:bg-slate-900/40";
 
 function AfterVisit({ showAuthCard, setShowAuthCard }) {
   const navigate = useNavigate();
@@ -140,6 +138,11 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
     [announcementBody],
   );
   const showAnnouncement = announcement && announcement?.id !== msgId;
+  // published from the admin form; older ones are a block of HTML or text
+  const isStructured = Boolean(
+    announcement?.title && Array.isArray(announcement.sections),
+  );
+  const linkLabel = announcement?.linkLabel || "Open update";
 
   useEffect(() => {
     const el = bulletinRef.current;
@@ -209,9 +212,11 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
             className={`s-bulletin ${bulletinOpen ? "" : "s-bulletin--clamped"} ${bulletinOverflows && !bulletinOpen ? "s-bulletin--fade" : ""}`}
           >
             <div ref={bulletinRef}>
-              {isAnnouncementHtml ? (
+              {isStructured ? (
+                <Bulletin item={announcement} />
+              ) : isAnnouncementHtml ? (
                 <div
-                  className={announcementHtmlClassName}
+                  className="bl-html"
                   dangerouslySetInnerHTML={{ __html: safeAnnouncementHtml }}
                 />
               ) : (
@@ -241,7 +246,7 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
                   rel="noreferrer"
                   className="s-btn"
                 >
-                  Open update
+                  {linkLabel}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               )}
@@ -319,10 +324,12 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
           </DialogHeader>
 
           <div className="s-scroll max-h-[48vh] overflow-y-auto pr-2">
-            {isAnnouncementHtml ? (
+            {isStructured ? (
+              <Bulletin item={announcement} />
+            ) : isAnnouncementHtml ? (
               <div className="rounded-2xl border border-border/70 bg-background/70 p-4">
                 <div
-                  className={announcementHtmlClassName}
+                  className="bl-html"
                   dangerouslySetInnerHTML={{ __html: safeAnnouncementHtml }}
                 />
               </div>
@@ -342,7 +349,7 @@ function AfterVisit({ showAuthCard, setShowAuthCard }) {
                   rel="noreferrer"
                   onClick={dismissAnnouncement}
                 >
-                  Open update
+                  {linkLabel}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </Button>
